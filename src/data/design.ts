@@ -177,14 +177,14 @@ const PROJECTS: DesignProject[] = [
   },
   {
     name: "UW Imprint",
-    description: "Editorial illustration and page design for UW Imprint, the University of Waterloo's student newspaper.",
-    imageUrl: "/misc-imprint-nov2026-cover.webp",
-    imageWidth: 2009,
-    imageHeight: 2600,
-    coverAlt: "Imprint November 2026 cover: a goose marionette hanging from strings against a glowing purple background",
+    description: "Editorial illustration and layout design for UW Imprint, the University of Waterloo's student newspaper.",
+    imageUrl: "/misc-imprint-dec2026-front-cover.webp",
+    imageWidth: 1545,
+    imageHeight: 2000,
+    coverAlt: "Imprint December 2026 cover: a Canada goose among orange autumn leaves on a sunlit hillside",
     slug: "uw-imprint",
     tags: ["Illustration"],
-    updatedAt: "2026-11-05",
+    updatedAt: "2026-12-14",
   },
 ];
 
