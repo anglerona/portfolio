@@ -40,12 +40,6 @@ I drew the character in Procreate, using Persona 3 as a reference. She's animate
 
 It's all written in WebGL2, in [`scene.ts`](src/components/styled/scene.ts). It pauses when she's out of sight, holds still if your device asks for reduced motion, and falls back to a still picture if WebGL2 isn't available.
 
-## Design work
-
-The site includes case studies on branding, illustration, UI/UX, merch and social media projects. [Browse them all here](https://anglerona.vercel.app/design).
-
-![The Waterloo Quant Club case study in both modes](docs/images/case-study.png)
-
 ## Built with
 
 - [Next.js 14](https://nextjs.org) (App Router), React 18 and TypeScript
@@ -88,3 +82,12 @@ public/                Images, videos and resumes
 
 The chosen mode is saved in a cookie. The middleware reads it and sends the matching version straight away, so the wrong look never flashes first.
 
+## To do
+
+- [ ] Water ripples
+- [ ] Add music
+- [ ] Remove unused packages
+- [ ] Add link preview images
+- [ ] Add a sitemap and robots.txt
+- [ ] Sort images into a folder per project
+- [ ] Load Styled artwork only when it's needed
