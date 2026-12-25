@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getAllDesignSlugs } from "@/data/design";
-import { MODE_COOKIE, STYLED_NOT_FOUND, isMode, publicPath, type Mode } from "@/data/mode";
+import { MODE_COOKIE, STYLED_NOT_FOUND, isMode, modeFrom, publicPath, type Mode } from "@/data/mode";
 
 /** Every page there is. Anything else gets the "Page not found" page. */
 const PAGES = new Set([
@@ -32,7 +32,7 @@ export function middleware(request: NextRequest) {
 
   if (isMode(asked)) return switchTo(asked);
 
-  if (request.cookies.get(MODE_COOKIE)?.value === "styled") {
+  if (modeFrom(request.cookies.get(MODE_COOKIE)?.value) === "styled") {
     if (!PAGES.has(url.pathname)) {
       url.pathname = `/styled/${STYLED_NOT_FOUND}`;
       return NextResponse.rewrite(url, { status: 404 });

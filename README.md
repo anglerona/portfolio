@@ -14,7 +14,7 @@ My portfolio as a software engineer and designer, built with Next.js and TypeScr
 | **Home page** | A short introduction | A full-screen menu with an animated character |
 | **Best for** | Finding what you need fast | Having a look around |
 
-Both modes share the same pages, content and addresses. The switch at the top of every page remembers your choice, and Simple is the default.
+Both modes share the same pages, content and addresses. The switch at the top of every page remembers your choice, and Styled is the default.
 
 ![Switching from Simple to Styled mode, then opening the Design page and going back](docs/images/mode-switch.webp)
 

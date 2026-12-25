@@ -1,7 +1,10 @@
-/** Simple (default) and Styled are two looks for the same pages, at the same addresses. */
+/** Styled (default) and Simple are two looks for the same pages, at the same addresses. */
 export type Mode = "simple" | "styled";
 
 export const MODE_COOKIE = "mode";
+
+/** The mode to use for what's saved in the cookie. Styled, unless the visitor has chosen Simple. */
+export const modeFrom = (saved?: string): Mode => (saved === "simple" ? "simple" : "styled");
 
 export const isMode = (value: unknown): value is Mode => value === "simple" || value === "styled";
 

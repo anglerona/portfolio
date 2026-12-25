@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import ModeToggle from "@/components/ModeToggle";
 import ScreenWipe from "@/components/styled/ScreenWipe";
 import { NOT_FOUND, loadScreen } from "@/components/styled/StyledScreen";
-import { MODE_COOKIE, STYLED_NOT_FOUND, publicPath, type Mode } from "@/data/mode";
+import { MODE_COOKIE, STYLED_NOT_FOUND, modeFrom, publicPath, type Mode } from "@/data/mode";
 import styles from "./mode-stage.module.css";
 
 /** Matches the slide in mode-stage.module.css, plus a little slack. */
@@ -14,7 +14,7 @@ const SLIDE_MS = 620;
 // useLayoutEffect only makes sense in the browser, and React warns about it on the server.
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-const savedMode = () => document.cookie.match(new RegExp(`(?:^|; )${MODE_COOKIE}=(\\w+)`))?.[1];
+const savedMode = () => modeFrom(document.cookie.match(new RegExp(`(?:^|; )${MODE_COOKIE}=(\\w+)`))?.[1]);
 
 /**
  * Holds both modes in one page, so switching never loads anything new. The Styled screen sits

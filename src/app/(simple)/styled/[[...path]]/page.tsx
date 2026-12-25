@@ -15,7 +15,7 @@ import { STYLED_NOT_FOUND } from "@/data/mode";
 import { STYLED_ART, artUrl } from "@/data/styled-art";
 
 /**
- * What src/middleware.ts serves to someone who chose Styled mode. It's the same Simple page;
+ * What src/middleware.ts serves to anyone who has not chosen Simple mode. It's the same Simple page;
  * ModeStage sees this folder's name and opens with the Styled screen showing.
  */
 
