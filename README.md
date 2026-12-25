@@ -20,6 +20,7 @@ Both modes share the same pages, content and addresses. The switch at the top of
 
 ## Highlights
 
+- **Rolling lists:** the Code and Design pages scroll along a curve like a wheel, inspired by the song list in osu!.
 - **Page transitions:** a slanted panel sweeps across while the next page gets ready behind it.
 - **Keyboard controls:** in Styled mode, use the arrow keys to move through the menu, `Enter` to open a page and `Esc` to go back.
 - **Reduced motion:** the animations respect your device's reduced motion setting.
@@ -37,7 +38,7 @@ I drew the character in Procreate, using Persona 3 as a reference. She's animate
 4. **Blinking:** extra half-closed and closed eye drawings swap in at random moments.
 5. **See-through hair:** the dark parts of her hair show the blue background through them, so she blends into the scene.
 
-It's all written in WebGL2 with no animation library, in [`scene.ts`](src/components/styled/scene.ts). It pauses when she's out of sight, holds still if your device asks for reduced motion, and falls back to a still picture if WebGL2 isn't available.
+It's all written in WebGL2, in [`scene.ts`](src/components/styled/scene.ts). It pauses when she's out of sight, holds still if your device asks for reduced motion, and falls back to a still picture if WebGL2 isn't available.
 
 ## Design work
 
