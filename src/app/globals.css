@@ -60,39 +60,15 @@
     @apply mx-auto w-full max-w-page px-5 md:px-10 lg:px-20;
   }
 
-  /* Simple/Display/Page Title: Montserrat Black Italic 64 (44 mobile), tilted 3° */
+  /* Simple/Display/Page Title: Montserrat Black 64 (44 mobile) */
   .page-title {
-    @apply inline-block font-display text-[44px] font-black italic leading-none tracking-[-0.03em] md:text-[64px];
-    position: relative;
-    isolation: isolate;
+    @apply inline-block font-display text-[44px] font-black leading-none tracking-[-0.03em] md:text-[64px];
     text-wrap: balance;
-    transform: rotate(-3deg);
-    transform-origin: left bottom;
   }
 
-  /* Light-blue slanted triangle behind the end of the title. Absolutely
-     positioned without top/left, so it starts where the next letter would go
-     (right after the last word, even when the title wraps) and takes no space.
-     It's then pulled back over the text. Sized in em so it scales with the font;
-     capped at the title's own width so short titles don't spill to the left. */
-  .page-title::after {
-    --tri-w: min(100% + 0.9em, 4.75em);
-    content: "";
-    position: absolute;
-    z-index: -1;
-    display: inline-block;
-    width: var(--tri-w);
-    height: 1.4em;
-    margin-top: -0.3em;
-    margin-left: calc(0.55em - var(--tri-w));
-    background: theme("colors.sky");
-    clip-path: polygon(0% 100%, 100% 0%, 89% 86%);
-    pointer-events: none;
-  }
-
-  /* Simple/Heading/Section: Montserrat Black Italic 32 (26 mobile) */
+  /* Simple/Heading/Section: Montserrat Black 32 (26 mobile) */
   .section-heading {
-    @apply font-display text-[26px] font-black italic leading-[1.1] tracking-[-0.02em] md:text-[32px];
+    @apply font-display text-[26px] font-black leading-[1.1] tracking-[-0.02em] md:text-[32px];
   }
 
   /* Simple/Eyebrow: Inter Semi Bold 13, +12% tracking, brand blue */

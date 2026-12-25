@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
-import SiteNav from "@/components/SiteNav";
-import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,11 +8,10 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-// Headings: Montserrat Black Italic (Simple/Display, Simple/Heading, Simple/Brand)
+// Headings: Montserrat Black (Simple/Display, Simple/Heading, Simple/Brand)
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: "900",
-  style: "italic",
   variable: "--font-montserrat",
 });
 
@@ -30,10 +27,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${montserrat.variable}`}>
+    <html lang="en" className={`${inter.variable} ${montserrat.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.png?v=2" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {/* How wide this device's scrollbars are (0 when they float over the page). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(r){function f(){var d=document.createElement("div");d.style.cssText="position:absolute;visibility:hidden;width:99px;height:99px;overflow:scroll";r.appendChild(d);r.style.setProperty("--scrollbar",d.offsetWidth-d.clientWidth+"px");r.removeChild(d)}f();addEventListener("resize",f)})(document.documentElement)`,
+          }}
+        />
       </head>
       <body className="flex min-h-screen flex-col">
         <a
@@ -42,9 +45,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <SiteNav />
-        <div className="flex flex-1 flex-col">{children}</div>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

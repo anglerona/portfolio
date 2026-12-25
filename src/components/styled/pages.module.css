@@ -1,0 +1,773 @@
+/* Every Styled page except the home screen (styled.module.css).
+
+   Sizes are Figma px times --u. On wide screens that's the 1920 × 1080 frame scaled to fit; on
+   narrow ones (under 900px) it's the 375 phone frame. Text also has a smallest size it won't go under.
+   Horizontal positions and the glass shapes are % of the page, so they stretch to fill any screen.
+   cqw/cqh are percentages of the screen, set up in mode-stage.module.css. */
+
+.scroller { position: absolute; inset: 0; overflow: hidden auto; background: #0103a9; scrollbar-color: #8fe0ff #0e20b2; }
+
+.page {
+  --u: clamp(0.45px, min(100cqw / 1920, 100cqh / 1080), 1.6px);
+  --ink: #07070f;
+  --navy: #0a1a5c;
+  --blue: #1a48cc;
+  --cyan: #5fd0f8;
+  --red: #e3242b;
+  --pink: #f26aa9;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 40% 340px at 78% 0, #8ef0ffb3, #8ef0ff00),
+    linear-gradient(#5ac1f9, #306cd2 38%, #0e20b2 75%, #0103a9);
+  color: #fff;
+}
+.page:focus { outline: none; }
+.page img { border: 0; }
+.page :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.arrow {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.24em;
+  vertical-align: -0.02em;
+  transform: skewX(-10deg);
+}
+
+/* Slanted display lettering */
+.title, .slashTitle, .tab, .button, .bar strong, .barAction, .jobHead strong, .resumes h2,
+.card h2, .lost h1, .home, .back, .section h2, .section h3, .eyebrow, .next {
+  font-family: var(--font-styled), sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Stays put while the page scrolls, across from the Simple/Styled switch. It takes up no room. */
+.back {
+  position: sticky;
+  z-index: 3;
+  top: 16px;
+  display: flex;
+  height: 39px;
+  flex: none;
+  order: -1;
+  align-self: flex-start;
+  /* --pad-top and --pad-side cancel out the padding of pages that have any (Design). */
+  margin: calc(-1 * var(--pad-top, 0px)) 0 calc(var(--pad-top, 0px) - 39px) calc(var(--left, max(20px, 3.33cqw)) - var(--pad-side, 0px));
+  align-items: center;
+  padding: 11px 18px 11px 12px;
+  border: 1px solid #ffffff59;
+  border-radius: 999px;
+  background: rgb(8 24 60 / 0.8);
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+.back .arrow { margin: 0 6px 0 0; transition: transform 0.3s ease; }
+.back:hover { border-color: #fff; background: #fff; color: var(--blue); }
+.back:hover .arrow { transform: translateX(-3px); }
+
+/* ---------- Hover sweep ----------
+   Like the home menu: the highlight (--fill) grows from the left over the resting colour (--base),
+   and goes at once when the pointer leaves. Only one thing in a group is lit. Links and jobs keep it
+   where the pointer last was (useHighlight); tabs give it back to the selected one. */
+
+.tab::before, .tab::after, .button::before, .home::before, .bar::before, .bar::after,
+.job::after, .card::after {
+  background: linear-gradient(var(--fill), var(--fill)) 0 0 / 0 100% no-repeat var(--base);
+}
+.tab:is([data-on]:not(.tabs:has(.tab:hover) *), :hover, :focus-visible)::before, .tab:is([data-on]:not(.tabs:has(.tab:hover) *), :hover, :focus-visible)::after,
+.button:hover::before, .home:hover::before,
+.bar:is([data-on]:not(.bars:has(.bar:hover) *), :hover, :has(:focus-visible))::before, .bar:is([data-on]:not(.bars:has(.bar:hover) *), :hover, :has(:focus-visible))::after,
+.job:is([data-on]:not(.pieces:has(.jobHead:hover) *), :has(.jobHead:hover))::after,
+.card:is(:hover, :focus-visible)::after {
+  background-size: 100% 100%;
+  transition: background-size 0.18s ease-out;
+}
+
+/* ---------- Water ----------
+   On the pages that scroll, the background fills the screen and stays put. It takes up no room. */
+
+:is(.code, .design, .case)::before {
+  content: "";
+  position: sticky;
+  z-index: -2;
+  top: 0;
+  flex: none;
+  height: 100cqh;
+  margin: calc(-1 * var(--pad-top, 0px)) calc(-1 * var(--pad-right, var(--pad-side, 0px))) calc(var(--pad-top, 0px) - 100cqh) calc(-1 * var(--pad-side, 0px));
+  background: inherit;
+  pointer-events: none;
+}
+
+/* ---------- Glass ---------- */
+
+.glass, .glassEdge, .corner, .cornerEdge { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.glass { clip-path: var(--glass); }
+.glassEdge { clip-path: var(--edge); }
+
+/* The glass drifts, but the blue lettering on it must stay exactly over the white lettering behind.
+   So .still, inside the glass, makes the same moves backwards. The colour is on a layer bigger than
+   the page, as the shapes reach past it so that no gap shows at its edges as they move. */
+.glass, .glassEdge, .pieceSet :is(i, b), .still {
+  --x: calc(13 * var(--u));
+  --y2: calc(17 * var(--u));
+  --r: 0.9deg;
+  animation: float 16s ease-in-out var(--delay, 0s) infinite;
+}
+:is(.glass, .glassEdge, .pieceSet :is(i, b))::before { content: ""; position: absolute; inset: -20cqmax; z-index: -1; background: #fff; }
+:is(.glassEdge, .pieceSet i)::before { background: var(--cyan); }
+.still { position: absolute; inset: 0; animation-name: still; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(var(--x), calc(-1 * var(--y2))) rotate(var(--r)); }
+  50% { transform: translate(calc(-0.4 * var(--x)), calc(-0.2 * var(--y2))) rotate(calc(-0.5 * var(--r))); }
+  75% { transform: translate(calc(-1 * var(--x)), var(--y2)) rotate(calc(-1 * var(--r))); }
+}
+@keyframes still {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  25% { transform: rotate(calc(-1 * var(--r))) translate(calc(-1 * var(--x)), var(--y2)); }
+  50% { transform: rotate(calc(0.5 * var(--r))) translate(calc(0.4 * var(--x)), calc(0.2 * var(--y2))); }
+  75% { transform: rotate(var(--r)) translate(var(--x), calc(-1 * var(--y2))); }
+}
+.corner { background: #fff; clip-path: var(--corner, polygon(0 0)); }
+.cornerEdge { background: var(--cyan); clip-path: var(--corner-edge, polygon(0 0)); }
+
+/* Big page name, cropped by the bottom of the page. Drawn twice: white here, blue on the glass. */
+.title {
+  position: absolute;
+  z-index: -1;
+  bottom: calc(var(--drop) * var(--u));
+  left: var(--title-x);
+  font-size: calc(var(--title) * var(--u));
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.glass .title, .pieceSet b .title { z-index: auto; color: var(--blue); }
+
+.shards { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.shards span {
+  position: absolute;
+  width: calc(var(--size) * var(--u));
+  height: calc(var(--size) * 1.4 * var(--u));
+  clip-path: polygon(0 40%, 100% 0, 60% 100%);
+  background: #8fe0ff;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+/* Different speeds and starting points, so they never move together. */
+.shards span:nth-child(2n) { animation-duration: 5.5s; animation-delay: -2s; animation-direction: alternate-reverse; }
+.shards span:nth-child(3n) { animation-duration: 8.5s; animation-delay: -5s; }
+@keyframes drift {
+  from { transform: translate(calc(-12 * var(--u)), calc(-26 * var(--u))) rotate(-12deg); }
+  to { transform: translate(calc(12 * var(--u)), calc(26 * var(--u))) rotate(14deg); }
+}
+.shards [data-colour="white"] { background: #fff; }
+.shards [data-colour="blue"] { background: #2fa6f5; }
+
+/* ---------- Slanted tabs, buttons and bars ----------
+   The colour is a skewed layer behind the words, so the words and the focus outline stay straight. */
+
+.tab, .button, .bar, .home { position: relative; isolation: isolate; white-space: nowrap; }
+.tab::before, .button::before, .home::before, .bar::before,
+.tab::after, .home::after, .bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-16deg);
+  --base: var(--ink);
+}
+.tab::before, .bar::before { --fill: #fff; }
+.button::before { --fill: var(--red); }
+/* Coloured edge, showing past the top and right */
+.tab::after, .home::after, .bar::after {
+  inset: calc(-5 * var(--u)) calc(-6 * var(--u)) 0 0;
+  z-index: -2;
+  --base: transparent;
+  --fill: var(--red);
+}
+
+.tab { display: block; width: fit-content; text-transform: uppercase; }
+.tab:is([data-on]:not(.tabs:has(.tab:hover) *), :hover, :focus-visible) { color: var(--ink); }
+
+.tabs { display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
+.tabs .tab {
+  padding: calc(18 * var(--u)) calc(40 * var(--u)) calc(18 * var(--u)) 3.33cqw;
+  font-size: max(20px, 38 * var(--u));
+  text-align: left;
+}
+/* These run off the left edge of the screen. */
+.tabs .tab::before, .tabs .tab::after { left: -60px; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: calc(12 * var(--u)) calc(8 * var(--u)); }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20 * var(--u)) calc(34 * var(--u));
+  font-size: max(16px, 30 * var(--u));
+  letter-spacing: -0.02em;
+}
+.button[data-kind="outline"] { color: var(--ink); }
+.button[data-kind="outline"]::before { --base: #fff; box-shadow: inset 0 0 0 max(2px, 3 * var(--u)) var(--ink); }
+.button:hover, .button:hover[data-kind] { color: #fff; }
+.button:hover::before { box-shadow: none; }
+/* Buttons sit on white, where a white outline wouldn't show. */
+.page :is(.button, .bar a, .bar button, .panel a, .panel button, .jobHead):focus-visible { outline-color: var(--blue); }
+
+/* ---------- About ---------- */
+
+.about {
+  --title: 430;
+  --drop: -66;
+  --title-x: 5%;
+  --glass: polygon(36.9% -10%, 59.9% -10%, 84% 36.3%, 67% 110%, 25% 110%, 11.8% 59.3%);
+  --edge: polygon(58.4% -10%, 61.3% -10%, 87.7% 36.9%, 72.1% 110%, 65.5% 110%, 82.5% 36.3%);
+  --corner: polygon(100% 68.7%, 100% 100%, 85.9% 100%);
+  --corner-edge: polygon(100% 65.9%, 100% 68.9%, 86% 100%, 84.3% 100%);
+}
+.aboutText {
+  width: 43.5%;
+  margin: calc(255 * var(--u)) 0 calc(335 * var(--u)) 28.9%;
+  color: var(--navy);
+  /* Small enough that the page fits the screen without scrolling. */
+  font-size: max(13px, 22 * var(--u));
+  font-weight: 500;
+  line-height: 1.55;
+}
+.aboutText p + p { margin-top: 1em; }
+.about .tabs { position: absolute; top: calc(330 * var(--u)); left: 0; }
+
+/* ---------- Resume ---------- */
+
+.resume {
+  --title: 372;
+  --drop: -57;
+  --title-x: 5%;
+  --glass: polygon(14.3% -10%, 61.3% -10%, 78.1% 51.9%, 62.8% 110%, -9% 110%, -9% 59.2%);
+  --edge: polygon(59.8% -10%, 62.9% -10%, 82% 52.4%, 67.5% 110%, 61.3% 110%, 76.6% 51.9%);
+  --corner: polygon(100% 68.7%, 100% 100%, 88% 100%);
+  --corner-edge: polygon(100% 65.4%, 100% 68.9%, 88.2% 100%, 86.2% 100%);
+}
+.resumes { width: 58%; margin: calc(245 * var(--u)) 0 calc(420 * var(--u)) 10.5%; color: var(--navy); }
+.resumes li { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.resumes li + li { margin-top: calc(96 * var(--u)); }
+.resumes h2 { font-size: calc(70 * var(--u)); letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; }
+.resumes p { margin-top: calc(10 * var(--u)); font-size: max(16px, 26 * var(--u)); font-weight: 500; }
+.resumes .buttons { flex-wrap: nowrap; color: #fff; }
+
+/* ---------- Contact ---------- */
+
+.contact {
+  --title: 335;
+  --drop: -52;
+  --title-x: 7.8%;
+  --glass: polygon(46.5% -10%, 69.9% -10%, 86.5% 30.6%, 76.9% 110%, 29.9% 110%, 17.2% 39.8%);
+  --edge: polygon(68.4% -10%, 70.9% -10%, 90.2% 30.9%, 81.8% 110%, 75.4% 110%, 85% 30.6%);
+  --corner: polygon(0 70.4%, 0 100%, 7.8% 100%);
+  --corner-edge: polygon(0 66.9%, 0 70.6%, 7.7% 100%, 9.7% 100%);
+}
+.bars { margin: calc(268 * var(--u)) 0 calc(380 * var(--u)); }
+.bar { display: flex; width: var(--w); font-size: max(16px, 28 * var(--u)); }
+.bar { --w: 65.2%; }
+.bar:nth-child(1) { --w: 68.5%; }
+.bar:nth-child(2) { --w: 67.2%; }
+.bar:nth-child(3) { --w: 65.9%; }
+.bar:nth-child(4) { --w: 64.5%; }
+.bar + .bar { margin-top: calc(10 * var(--u)); }
+.bar::before, .bar::after { left: -80px; }
+.bar::after { inset: calc(-6 * var(--u)) calc(-18 * var(--u)) calc(-7 * var(--u)) -80px; }
+.bar:is([data-on]:not(.bars:has(.bar:hover) *), :hover, :has(:focus-visible)) { color: var(--ink); }
+.barMain {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 26cqw 24.7cqw 1fr;
+  align-items: center;
+  min-height: max(48px, 92 * var(--u));
+  padding-left: 5cqw;
+  font-weight: 500;
+}
+/* Email's Copy button is outside its link, so the link stops where the other rows' Open begins. */
+.bar:first-child .barMain { flex: none; grid-template-columns: 26cqw 24.7cqw; }
+.bar strong { font-size: max(24px, 50 * var(--u)); letter-spacing: -0.04em; text-transform: uppercase; }
+.barAction { width: calc(240 * var(--u) + 20px); padding: 0; font-size: max(17px, 30 * var(--u)); text-align: left; }
+.barAction:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Code ---------- */
+
+.code {
+  --title: 430;
+  --drop: -66;
+  --title-x: 4.7%;
+  --glass: polygon(calc(-60 * var(--u)) calc(100% - 529.5 * var(--u)), calc(836 * var(--u)) calc(100% + 60 * var(--u)), calc(-60 * var(--u)) calc(100% + 60 * var(--u)));
+  --edge: polygon(calc(-60 * var(--u)) calc(100% - 559 * var(--u)), calc(890 * var(--u)) calc(100% + 60 * var(--u)), calc(-60 * var(--u)) calc(100% + 60 * var(--u)));
+}
+/* The big page name and the tabs stay put too while the list scrolls over them. */
+.backdrop {
+  position: sticky;
+  z-index: -1;
+  top: 0;
+  flex: none;
+  height: 100cqh;
+  /* As for the water, this cancels out any padding the page has. */
+  margin: calc(-1 * var(--pad-top, 0px)) calc(-1 * var(--pad-right, var(--pad-side, 0px))) calc(var(--pad-top, 0px) - 100cqh) calc(-1 * var(--pad-side, 0px));
+  overflow: clip;
+  pointer-events: none;
+}
+.code .tabs { position: sticky; z-index: 1; top: calc(170 * var(--u)); flex: none; width: fit-content; height: 0; }
+
+/* The wheel of cards (StyledCode.tsx). Scrolling 100px turns it by one card. The open card's top is
+   always --start down the screen; the others tuck back to the right, further the further away. */
+.track { flex: none; height: calc(100cqh + var(--steps) * 100px); }
+.wheel {
+  --head: max(44px, 66 * var(--u));
+  --gap: max(8px, 13 * var(--u));
+  /* Low enough that the first card clears the Simple/Styled switch when the last one is open. */
+  --start: max(410 * var(--u), min(268px, 40cqh));
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: clip;
+}
+.wheel .pieces {
+  padding: var(--start) 0 0 26%;
+  transform: translateY(calc(var(--at) * -1 * (var(--head) + var(--gap))));
+  transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+/* A piece of glass running off the right of the screen. Its left edge slants further as it grows. */
+.job {
+  position: relative;
+  isolation: isolate;
+  margin-left: calc((min(var(--away), 1) * 60 + var(--away) * 34) * var(--u));
+  transition: margin-left 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
+  color: var(--navy);
+}
+.job::before, .job::after {
+  content: "";
+  position: absolute;
+  inset: 0 -100px 0 0;
+  z-index: -2;
+  transform: skewX(-16deg);
+  transform-origin: 0 0;
+}
+.job::before { background: #fff; }
+.job::after {
+  inset: calc(-5 * var(--u)) -100px calc(-6 * var(--u)) calc(-14 * var(--u));
+  z-index: -3;
+  background-color: var(--cyan);
+  --base: var(--cyan);
+  --fill: var(--pink);
+}
+.job + .job { margin-top: var(--gap); }
+
+.jobHead {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: var(--head);
+  grid-template-columns: 1fr max(255px, 400 * var(--u)) max(120px, 200 * var(--u)) max(50px, 125 * var(--u));
+  align-items: center;
+  padding-left: calc(24 * var(--u));
+  font-size: max(15px, 23 * var(--u));
+  text-align: left;
+}
+.jobHead strong { font-size: max(24px, 46 * var(--u)); letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; }
+.role { font-weight: 500; }
+.dates { font-weight: 700; text-align: right; white-space: nowrap; }
+.dates[data-many] { font-size: max(12px, 19 * var(--u)); line-height: 1.3; }
+.dates > span { display: block; }
+.comma { display: none; }
+/* The + and − are for phones, where cards open with a tap. */
+.sign { display: none; position: relative; aspect-ratio: 1; justify-self: center; transform: skewX(-10deg); }
+.sign::before, .sign::after { content: ""; position: absolute; inset: 38% 0; background: currentColor; transition: transform 0.25s; }
+.sign::after { transform: rotate(90deg); }
+
+.job[data-open] .sign::after { transform: none; }
+
+.jobMore { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.job[data-open] .jobMore { grid-template-rows: 1fr; }
+.jobMore > div { overflow: hidden; padding: 0 max(50px, 125 * var(--u)) 0 calc(24 * var(--u)); }
+.jobMore ul { max-width: calc(1160 * var(--u) + 60px); padding-top: calc(22 * var(--u)); font-size: max(16px, 22 * var(--u)); font-weight: 500; line-height: 1.5; }
+.jobMore li { position: relative; padding-left: 1.2em; }
+.jobMore li + li { margin-top: 0.4em; }
+.jobMore li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.1em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: var(--navy);
+}
+.tech { margin-top: 0.7em; color: var(--blue); font-size: max(15px, 20 * var(--u)); font-weight: 700; }
+.jobMore ul + .tech { padding-bottom: calc(26 * var(--u)); }
+
+.blurb { max-width: calc(1000 * var(--u) + 60px); padding-top: calc(14 * var(--u)); font-size: max(16px, 22 * var(--u)); font-weight: 500; line-height: 1.5; }
+.jobMore .buttons { padding: calc(18 * var(--u)) 0 calc(26 * var(--u)) 4px; color: #fff; }
+.jobMore .button { padding: calc(16 * var(--u)) calc(26 * var(--u)); font-size: max(15px, 25 * var(--u)); }
+
+/* ---------- Titles on a slash (Design and the case studies) ---------- */
+
+.slashTitle {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 92cqw;
+  /* Shrinks if the longest word wouldn't fit (letters are about 0.66em wide). */
+  font-size: min(var(--title) * var(--u), 90cqw / (var(--longest, 1) * 0.66));
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.slashTitle h1 { font: inherit; }
+/* The glass is a triangle: one point off the left of the screen, and two past the end of the name.
+   --top, --below and --past are how far it reaches from the title's own box, measured in letters. */
+.slashTitle { --top: 0.21em; --below: 0.14em; --past: 0.27em; --cut: 0.25em; }
+.case .slashTitle { --top: -0.29em; --below: 0.29em; --cut: 0.42em; }
+.slash, .slashEdge {
+  --out: 6cqw; /* how far it reaches past the left of the title, to just off the screen */
+  position: absolute;
+  z-index: 1;
+  inset: var(--top) calc(-1 * var(--past)) calc(-1 * var(--below)) calc(-1 * var(--out));
+  clip-path: polygon(0 var(--point, 62%), 100% 0, calc(100% - var(--cut)) 100%);
+  background: #fff;
+  pointer-events: none;
+}
+.slashEdge {
+  z-index: -1;
+  inset: calc(var(--top) - 0.08em) calc(-1 * var(--past) - 0.17em) calc(-1 * var(--below) - 0.09em) calc(-1 * var(--out));
+  background: var(--cyan);
+}
+.slash span { position: absolute; inset: calc(-1 * var(--top)) var(--past) var(--below) var(--out); color: var(--blue); }
+
+/* ---------- Design ---------- */
+
+.design, .case { --u: clamp(0.45px, 100cqw / 1920, 1.4px); }
+.design { --title: 230; --pad-top: calc(112 * var(--u)); --pad-side: 4.9cqw; --roll: 7cqw; --pad-right: calc(var(--pad-side) + var(--roll)); padding: var(--pad-top) var(--pad-right) calc(150 * var(--u)) var(--pad-side); }
+/* The page rolls as it scrolls (useRoll in StyledDesign.tsx). */
+.design [data-roll] { transform: translateX(calc(var(--turn, 0) * var(--roll))) scale(calc(1 - 0.07 * var(--turn, 0))); transform-origin: 0 50%; }
+.design .slash, .design .slashEdge { --out: 22cqw; }
+.design { background: radial-gradient(ellipse 40% 340px at 78% 0, #8ef0ffb3, #8ef0ff00), linear-gradient(#5ac1f9, #306cd2 28%, #0e20b2 68%, #0103a9); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px calc(12 * var(--u)); margin-top: calc(84 * var(--u)); padding-left: calc(8 * var(--u)); }
+/* Uneven scraps of cut paper, so choosing a filter doesn't look like following a slanted button.
+   The one that's on is a tilted white scrap with a pink one showing behind it. */
+.chip {
+  position: relative;
+  isolation: isolate;
+  padding: max(9px, 13 * var(--u)) calc(22 * var(--u));
+  color: #fff;
+  font-family: var(--font-styled), sans-serif;
+  font-size: max(14px, 20 * var(--u));
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.chip::before, .chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: var(--scrap);
+  background: rgb(8 24 110 / 0.6);
+  transition: background-color 0.15s, transform 0.2s cubic-bezier(0.3, 0.8, 0.3, 1.4);
+}
+.chip::after { z-index: -2; background: var(--pink); opacity: 0; transform: scale(0.8); }
+.chip { --scrap: polygon(3% 14%, 98% 0, 100% 84%, 5% 100%); }
+.chip:nth-child(3n + 2) { --scrap: polygon(0 0, 96% 10%, 100% 100%, 4% 88%); }
+.chip:nth-child(3n) { --scrap: polygon(5% 4%, 100% 12%, 95% 92%, 0 100%); }
+.chip:hover { color: var(--navy); }
+.chip:hover::before { background: #b9ecff; transform: rotate(-1.5deg) scale(1.04); }
+.chip[aria-pressed="true"] { color: var(--blue); }
+.chip[aria-pressed="true"]::before { background: #fff; transform: rotate(-3deg) scale(1.06, 1.1); }
+.chip[aria-pressed="true"]::after { opacity: 1; transform: translate(4px, 4px) rotate(4deg) scale(1.08, 1.12); }
+
+/* Rows of cards. Each card is as wide as its cover's shape needs, so a row's covers are all the same
+   height, and every row but the last is stretched to fill the width. */
+.cards { --height: max(300 * var(--u), 210px); --mat: calc(17 * var(--u)); display: flex; flex-wrap: wrap; gap: calc(52 * var(--u)) calc(40 * var(--u)); margin-top: calc(56 * var(--u)); }
+.cards::after { content: ""; flex: 1000 0 0; }
+.cards li { flex: var(--ratio) 0 calc(var(--ratio) * var(--height) + 2 * var(--mat)); }
+.card {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  height: 100%;
+  padding: var(--mat) var(--mat) calc(22 * var(--u));
+  color: var(--navy);
+  font-size: max(13px, 17 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+}
+.card::before, .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.card::before { background: #fff; }
+.card::after { inset: calc(-6 * var(--u)); z-index: -2; --base: var(--cyan); --fill: var(--pink); }
+.cover { display: block; overflow: hidden; }
+.cover img { display: block; width: 100%; height: auto; transition: transform 0.3s; }
+.card h2 { margin-top: calc(14 * var(--u)); padding-right: 5%; font-size: max(16px, 25 * var(--u)); text-transform: uppercase; }
+.card h2 + p { margin-top: calc(9 * var(--u)); }
+.card p { padding-right: 6%; }
+.card:hover .cover img { transform: scale(1.04); }
+
+/* ---------- Case studies ---------- */
+
+.case {
+  --title: 130;
+  --side: 9.4%;
+  background: radial-gradient(ellipse 40% 340px at 78% 0, #8ef0ffb3, #8ef0ff00), linear-gradient(#5ac1f9, #306cd2 calc(400 * var(--u)), #0e20b2 55%, #0103a9);
+}
+/* The pages come with their own wrapper. */
+.case > div:not(.backdrop) { position: static; }
+.caseHeader { padding: calc(158 * var(--u)) var(--side) 0; }
+.caseHeader > div > div { padding: 0; }
+.case .slashTitle { max-width: 100%; font-size: min(var(--title) * var(--u), 80cqw / (var(--longest, 1) * 0.66)); }
+/* The point is well past the left of the screen, so the white is already tall behind the first letters. */
+.case .slash { --out: 45cqw; }
+.case .slashEdge { --out: calc(45cqw + 0.32em); }
+.caseTags { margin-top: calc(92 * var(--u)); font-size: max(15px, 24 * var(--u)); font-weight: 500; line-height: 1.5; }
+.caseTags p:first-child { font-weight: 700; }
+.caseHeader .caseTags + p { max-width: calc(1240 * var(--u) + 60px); margin-top: calc(28 * var(--u)); color: #fff; font-size: max(16px, 26 * var(--u)); font-weight: 500; line-height: 1.55; }
+
+.panel {
+  position: relative;
+  margin: calc(90 * var(--u)) var(--side) 0;
+  padding: calc(80 * var(--u));
+  background: #fff;
+  box-shadow: calc(18 * var(--u)) calc(18 * var(--u)) 0 var(--cyan);
+  color: var(--navy);
+}
+.panel :is(p, li, h2, h3, h4) { color: var(--navy); }
+/* Pictures sit in a grey box, as in Simple mode, except on dark panels. */
+.panel :is(img, video) { padding: 20px; border: 1px solid #e3e8f2; background: #f2f5fb; }
+.panel :global(.bg-ink) :is(img, video) { padding: 0; border: 0; background: none; }
+
+.section { padding-top: calc(80 * var(--u)); }
+.panel > .section:first-child { padding-top: 0; }
+.panel .eyebrow {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin: 0 0 calc(34 * var(--u)) calc(9 * var(--u));
+  padding: calc(17 * var(--u)) calc(26 * var(--u));
+  font-size: max(16px, 28 * var(--u));
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.eyebrow::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(-16deg); background: var(--cyan); }
+.section h2 { margin-bottom: calc(26 * var(--u)); font-size: max(26px, 58 * var(--u)); letter-spacing: -0.04em; text-transform: uppercase; }
+.section h3 { font-size: max(20px, 36 * var(--u)); text-transform: uppercase; }
+.section :is(p, li, h4) { font-size: max(16px, 24 * var(--u)); line-height: 1.55; }
+.section :is(p, li) { max-width: calc(1040 * var(--u) + 120px); font-weight: 500; }
+/* Writing is always one column: only pictures go side by side. */
+.section :global(.grid):has(p, li) { grid-template-columns: minmax(0, 1fr); max-width: calc(1040 * var(--u) + 120px); }
+.section :global(.grid):has(p, li) { row-gap: max(32px, 56 * var(--u)); }
+.section :global(.grid):has(p, li) img { width: auto; max-width: 100%; max-height: max(420px, 640 * var(--u)); }
+.panel .eyebrow { line-height: 1; font-weight: 900; }
+
+.next { padding: calc(130 * var(--u)) 4.9% calc(110 * var(--u)); text-transform: uppercase; }
+.next p { color: var(--cyan); font-size: max(15px, 28 * var(--u)); letter-spacing: -0.01em; }
+.next a { display: inline-block; margin-top: calc(18 * var(--u)); font-size: calc(150 * var(--u)); letter-spacing: -0.06em; line-height: 0.95; text-wrap: balance; }
+.next .arrow { margin-left: 0; transition: transform 0.2s; }
+.next a:hover { color: #c9f3ff; }
+.next a:hover .arrow { transform: skewX(-10deg) translateX(0.12em); }
+
+/* ---------- 404 ---------- */
+
+.notFound { --title: 780; --drop: -146; --title-x: 7.8%; }
+.pieceSet { position: absolute; inset: 0; z-index: -1; }
+.pieceSet[data-shape="tall"] { display: none; }
+.pieceSet :is(i, b) { position: absolute; inset: 0; }
+.pieceSet i { translate: calc(13 * var(--u)) calc(14 * var(--u)); }
+.pieceSet b { font-weight: inherit; }
+.pieceSet > .title { z-index: auto; }
+.lost { padding: calc(182 * var(--u)) 0 calc(560 * var(--u)) 5%; font-size: max(17px, 30 * var(--u)); font-weight: 500; }
+.lost h1 { font-size: calc(98 * var(--u)); letter-spacing: -0.05em; line-height: 0.92; text-transform: uppercase; }
+.lost p { margin-top: calc(28 * var(--u)); }
+.home { display: block; width: fit-content; margin: calc(38 * var(--u)) 0 0 -20px; padding: calc(24 * var(--u)) calc(46 * var(--u)) calc(24 * var(--u)) 20px; font-size: max(24px, 52 * var(--u)); text-transform: uppercase; }
+.home::before, .home::after { left: -80px; }
+.home::before { --base: var(--red); --fill: var(--ink); }
+.home::after { inset: calc(-8 * var(--u)) calc(-16 * var(--u)) calc(-8 * var(--u)) -80px; background: var(--pink); }
+.home .arrow { margin: 0 0.24em 0 0; }
+
+/* ================= Phones and small tablets ================= */
+
+@container (max-width: 899px) {
+  .page, .design, .case {
+    --u: clamp(0.85px, 100cqw / 375, 1.5px);
+    background:
+      radial-gradient(ellipse 80% 150px at 70% 0, #8ef0ffb3, #8ef0ff00),
+      linear-gradient(#5ac1f9, #306cd2 calc(215 * var(--u)), #0e20b2 60%, #0103a9);
+  }
+  .back { --left: 20px; }
+
+  /* Page names move to the top. */
+  .title { top: calc(var(--y) * var(--u)); bottom: auto; }
+  .shards { display: none; }
+  .glass, .glassEdge, .pieceSet :is(i, b), .still { --x: calc(4 * var(--u)); --y2: calc(6 * var(--u)); --r: 0.5deg; }
+  .corner, .cornerEdge { display: none; }
+
+  .about, .resume, .contact { --title-x: 4.5%; }
+  /* Sized by height as well as width, to fit the screen without scrolling. */
+  .about {
+    --u: clamp(0.5px, min(100cqw / 375, 100cqh / 667), 1.5px);
+    --title: 93;
+    --y: 88;
+    --glass: polygon(-8% calc(192 * var(--u)), 78% calc(136 * var(--u)), 108% calc(178 * var(--u)), 108% calc(100% - 112px), 26% calc(100% - 84px), -8% calc(100% - 100px));
+    --edge: polygon(108% calc(100% - 113px), 108% calc(100% - 100px), 26% calc(100% - 71px), -8% calc(100% - 90px), -8% calc(100% - 101px), 26% calc(100% - 85px));
+  }
+  .aboutText { width: auto; margin: calc(212 * var(--u) + max(0px, (100cqh - 178cqw) * 0.35)) 6.7% 0; padding-bottom: 112px; font-size: clamp(11.5px, min(2.1cqh, 3.9cqw), 18px); line-height: 1.48; }
+  .tabs { gap: 8px; }
+  .about .tabs { top: auto; bottom: 20px; left: 14px; flex-direction: row; }
+  .about .tabs .tab { padding: 14px min(16px, 4cqw); font-size: min(18px, 4.7cqw); }
+  .about .tabs .tab::before { left: 0; }
+  .about .tabs .tab::after { inset: -4px -5px 0 -3px; }
+
+  .resume {
+    --title: 80; --y: 106;
+    --glass: polygon(-8% calc(172 * var(--u)), 30% calc(152 * var(--u)), 108% calc(206 * var(--u)), 108% calc(100% - 184px), 66% calc(100% - 162px), -8% calc(100% - 226px));
+    --edge: polygon(-8% calc(100% - 228px), 66% calc(100% - 164px), 108% calc(100% - 186px), 108% calc(100% - 170px), 65% calc(100% - 142px), -8% calc(100% - 204px));
+  }
+  .resumes { width: auto; margin: calc(246 * var(--u)) 6% 0; padding-bottom: 258px; }
+  .resumes li { display: block; }
+  .resumes li + li { margin-top: 44px; }
+  .resumes h2 { font-size: calc(34 * var(--u)); }
+  .resumes p { margin-top: 6px; font-size: 16px; }
+  .buttons { gap: 12px 6px; }
+  .button { padding: 16px min(20px, 5cqw); font-size: min(20px, 5.3cqw); }
+  .resumes .buttons { margin: 16px 0 0 8px; }
+
+  .contact {
+    --title: 70; --y: 110;
+    --glass: polygon(-8% calc(196 * var(--u)), 72% calc(150 * var(--u)), 108% calc(184 * var(--u)), 108% calc(100% - 186px), 32% calc(100% - 136px), -8% calc(100% - 170px));
+    --edge: polygon(108% calc(100% - 188px), 108% calc(100% - 166px), 32.5% calc(100% - 116px), -8% calc(100% - 158px), -8% calc(100% - 172px), 32% calc(100% - 138px));
+  }
+  .bars { margin: calc(282 * var(--u)) 0 0; padding-bottom: 220px; }
+  .bar { --w: 85%; font-size: 15px; }
+  .bar:nth-child(1) { --w: 91%; }
+  .bar:nth-child(2) { --w: 89%; }
+  .bar:nth-child(3) { --w: 87%; }
+  .bar:nth-child(4) { --w: 85%; }
+  .bar + .bar { margin-top: 7px; }
+  .bar::after { inset: -5px -8px -5px -80px; }
+  .barMain { grid-template-columns: 1fr auto; align-content: center; min-height: 72px; padding-left: 24px; row-gap: 5px; }
+  .bar:first-child .barMain { flex: 1; grid-template-columns: 1fr; }
+  .barMain > span:not(:global(.sr-only)) { grid-row: 2; }
+  .barMain em { grid-area: 1 / 2 / 3; }
+  .bar strong { font-size: 24px; }
+  .barAction { width: 92px; font-size: 17px; }
+
+  .code {
+    --title: 104; --y: 96; --title-x: 4.3%;
+    --glass: polygon(calc(-30 * var(--u)) calc(102.4 * var(--u)), calc(262 * var(--u)) calc(196 * var(--u)), calc(-30 * var(--u)) calc(189.3 * var(--u)));
+    --edge: polygon(calc(-30 * var(--u)) calc(93.7 * var(--u)), calc(290 * var(--u)) calc(204 * var(--u)), calc(-30 * var(--u)) calc(197.4 * var(--u)));
+  }
+  /* Only the water stays put here: the page name is at the top, so it scrolls with the list. */
+  .backdrop { display: contents; }
+  .code .tabs { position: static; width: auto; height: auto; flex-direction: row; gap: 8px; margin: calc(228 * var(--u)) 0 0 22px; }
+  .code .tabs .tab { padding: 15px 20px; font-size: 20px; text-transform: none; }
+  .code .tabs .tab::before { left: 0; }
+  .code .tabs .tab::after { inset: -4px -6px 0 -3px; }
+  .track, .wheel { position: static; height: auto; }
+  .wheel { --head: 0px; --gap: 14px; overflow: visible; }
+  .wheel .pieces { margin: 30px 0 90px 18px; padding: 0; transform: none; }
+  .job { margin-left: 16px; }
+  .job[data-open] { margin-left: 0; }
+  /* Tall, narrow pieces: a gentler slant so the edge stays on the screen. */
+  .job::before, .job::after { transform: skewX(-4deg); }
+  .job::after { inset: -4px -100px -6px -7px; }
+  .jobHead { grid-template-columns: 1fr 48px; gap: 3px 0; padding: 9px 0 9px 10px; font-size: 15px; }
+  .jobHead strong { font-size: 24px; }
+  .role, .dates { grid-column: 1; }
+  .dates, .dates[data-many] { font-size: 14px; text-align: left; }
+  .dates > span { display: inline; }
+  .comma { display: inline; }
+  .sign { display: block; grid-area: 1 / 2 / 4; width: 18px; }
+  .jobMore > div { padding: 0 20px 0 6px; }
+  .jobMore ul { padding-top: 14px; font-size: 16px; }
+  .tech { font-size: 15px; }
+  .jobMore ul + .tech { padding-bottom: 18px; }
+  .blurb { padding-top: 6px; font-size: 16px; }
+  .jobMore .buttons { padding: 16px 0 20px 6px; }
+  .jobMore .button { padding: 15px 18px; font-size: 18px; }
+
+  .slashTitle { --top: 0.33em; --below: 0.26em; --past: 0.4em; }
+  .case .slashTitle { --top: 0.12em; --below: 0.6em; --past: 0.3em; }
+  .design { --title: 82; --pad-top: calc(102 * var(--u)); --pad-side: 4.3cqw; --roll: 5cqw; --pad-right: var(--pad-side); padding: var(--pad-top) var(--pad-side) 80px; }
+  .chip { padding: 11px 14px; font-size: 15px; }
+  .filters { gap: 10px 8px; margin-top: calc(44 * var(--u)); padding-left: 6px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 0 16px; margin-top: 38px; }
+  .cards::after { display: none; }
+  .cards[data-packed] { grid-auto-rows: 1px; }
+  .cards li { align-self: start; padding-bottom: 24px; }
+  .card { padding: 8px 8px 12px; font-size: 13px; }
+  .card::after { inset: -3px; }
+  .card h2 { margin-top: 9px; font-size: min(4cqw, 22px); }
+  .card h2 + p { margin-top: 4px; }
+
+  .case { --title: 50; --side: 5.4%; }
+  .caseHeader { padding: calc(94 * var(--u)) 20px 0 16px; }
+  .caseTags { margin-top: calc(52 * var(--u)); font-size: 15px; }
+  .caseHeader .caseTags + p { max-width: 640px; margin-top: 12px; font-size: 16px; }
+  .panel { margin: 40px 20px 0 16px; padding: 14px; box-shadow: 7px 7px 0 var(--cyan); }
+  .panel :is(img, video) { padding: 12px; }
+  .section { padding-top: 40px; }
+  .panel > .section:first-child { padding-top: 8px; }
+  .panel .eyebrow { margin: 0 0 18px 6px; padding: 11px 16px; font-size: 16px; }
+  .section h2 { margin-bottom: 14px; font-size: calc(26 * var(--u)); }
+  .section h3 { font-size: 20px; }
+  .section :is(p, li, h4) { font-size: 16px; }
+  .section :is(p, li) { max-width: 640px; }
+  .next { padding: 52px 20px 60px; }
+  .next p { font-size: 15px; }
+  .next a { margin-top: 8px; font-size: calc(35 * var(--u)); }
+
+  .notFound { --title: 176; --title-x: 1.6%; }
+  .notFound .title { top: auto; bottom: calc(-33 * var(--u)); }
+  .pieceSet[data-shape="wide"] { display: none; }
+  .pieceSet[data-shape="tall"] { display: block; }
+  .pieceSet i { translate: 4px 5px; }
+  .lost { padding: calc(100 * var(--u)) 20px calc(480 * var(--u)); font-size: 17px; }
+  .lost h1 { width: min-content; min-width: 6.2em; font-size: calc(50 * var(--u)); }
+  .lost p { margin-top: 14px; }
+  .home { margin-top: 42px; padding: 15px 34px 15px 20px; font-size: 25px; }
+  .home::after { inset: -5px -8px -5px -80px; }
+}
+
+/* Phones held sideways: the About title sits between the corner buttons. */
+@container (max-width: 899px) and (max-height: 450px) {
+  .about {
+    --title-x: 150px;
+    --y: 20;
+    --glass: polygon(-8% calc(136 * var(--u)), 78% calc(92 * var(--u)), 108% calc(118 * var(--u)), 108% calc(100% - 112px), 26% calc(100% - 84px), -8% calc(100% - 100px));
+  }
+  .aboutText { margin-top: calc(152 * var(--u)); }
+}
+
+/* Larger phones held sideways, which get the wide layout. */
+@container (min-width: 900px) and (max-height: 520px) {
+  .wheel { --start: 34cqh; }
+  .aboutText { margin-top: calc(185 * var(--u)); margin-bottom: calc(280 * var(--u)); font-size: 11.5px; line-height: 1.42; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .design [data-roll] { transform: none; }
+  .page, .page *, .page *::before, .page *::after { transition: none !important; animation: none !important; }
+}

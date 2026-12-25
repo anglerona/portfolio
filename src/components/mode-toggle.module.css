@@ -1,0 +1,62 @@
+/* Simple pages always keep space for a scrollbar, whether or not they scroll. Styled fills the whole
+   window, so there the switch leaves the same space itself. That keeps it in one exact spot. */
+html:has(.bar:not([data-pinned])) { scrollbar-gutter: stable; }
+
+/* Above the nav (40), below pop-ups like the image viewer (50). */
+.bar { position: fixed; inset: 0 0 auto; z-index: 45; pointer-events: none; }
+.bar[data-pinned] { right: var(--scrollbar, 0px); }
+
+.toggle {
+  --w: 61px;
+  margin-right: 38px; /* leaves the corner for the menu button, in both modes */
+  position: relative;
+  display: flex;
+  padding: 4px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 24px;
+  pointer-events: auto;
+}
+.option {
+  position: relative;
+  width: var(--w);
+  padding: 6px 0;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 500;
+}
+.option[data-active] { font-weight: 600; }
+.thumb {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: var(--w);
+  border-radius: 999px;
+  transition: transform 0.32s cubic-bezier(0.3, 1.3, 0.5, 1), background-color 0.35s;
+}
+.toggle[data-on="styled"] .thumb { transform: translateX(100%); }
+.toggle, .option { transition: color 0.3s, background-color 0.35s, border-color 0.35s; }
+
+.toggle[data-look="simple"] { border-color: #e3e8f2; background: #f2f5fb; color: #5b6275; }
+.toggle[data-look="simple"] .thumb { background: #0b0b14; }
+.toggle[data-look="simple"] .option:hover { color: #0b0b14; }
+.toggle[data-look="simple"] .option[data-active] { color: #fff; }
+
+.toggle[data-look="styled"] { border-color: #ffffff59; background: rgb(8 24 60 / 0.8); color: #c9f3ff; }
+.toggle[data-look="styled"] .thumb { background: #fff; }
+.toggle[data-look="styled"] .option:hover { color: #fff; }
+.toggle[data-look="styled"] .option[data-active] { color: #1a48cc; }
+.toggle[data-look="styled"] .option:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 359px) {
+  .toggle { --w: 55px; font-size: 12px; margin-right: 34px; }
+}
+
+@media (min-width: 768px) {
+  .toggle { --w: 77px; margin-right: 0; font-size: 14px; }
+  .option { padding: 8px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb { transition: none; }
+}

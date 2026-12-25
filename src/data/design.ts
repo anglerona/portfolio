@@ -196,6 +196,9 @@ const ALL_PROJECTS: DesignProject[] = [...PROJECTS].sort(
 /** Projects shown on the Design page, newest first. */
 export const DESIGN_PROJECTS: DesignProject[] = ALL_PROJECTS.filter((p) => !p.hidden);
 
+/** The address of every project page, hidden ones included. */
+export const getAllDesignSlugs = () => ALL_PROJECTS.map((p) => p.slug);
+
 /** Looks up any project, hidden or not (so a hidden project's own page still works). */
 export function getDesignProject(slug: string) {
   return ALL_PROJECTS.find((p) => p.slug === slug);

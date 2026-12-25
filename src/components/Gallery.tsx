@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useSwipeable } from "react-swipeable";
 import Left from "@/assets/left.svg";
@@ -157,7 +158,8 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
       )}
 
       {/* Modal Carousel */}
-      {selectedIndex !== null && (
+      {/* Drawn at the end of the page, so nothing (like the mode switch) can sit on top of it. */}
+      {selectedIndex !== null && createPortal(
         <div
           ref={(el) => {
             dialogRef.current = el;
@@ -259,7 +261,8 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
               </button>
             </>
           )}
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

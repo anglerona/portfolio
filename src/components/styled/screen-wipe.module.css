@@ -1,0 +1,32 @@
+.layer { position: absolute; inset: 0; }
+.layer[data-hidden] { visibility: hidden; }
+
+/* Fills the Styled screen, whose size cqw and cqh are measured from. Under the Simple/Styled switch. */
+.wipe { position: absolute; inset: 0; z-index: 10; overflow: hidden; }
+
+/* Wide enough to hide the whole screen despite the slant, with white and light blue at both ends. */
+.panel {
+  --edge: max(28px, 5cqw);
+  position: absolute;
+  inset: 0 calc(-15cqh - 2 * var(--edge));
+  background: linear-gradient(
+    90deg,
+    #fff var(--edge),
+    #5fd0f8 var(--edge) calc(2 * var(--edge)),
+    #1a48cc calc(2 * var(--edge)),
+    #0e20b2 calc(100% - 2 * var(--edge)),
+    #5fd0f8 calc(100% - 2 * var(--edge)) calc(100% - var(--edge)),
+    #fff calc(100% - var(--edge))
+  );
+}
+.wipe[data-phase="cover"] .panel { animation: cover var(--cover) cubic-bezier(0.4, 0, 0.7, 1) both; }
+.wipe[data-phase="clear"] .panel { animation: clear var(--clear) cubic-bezier(0.3, 0, 0.2, 1) both; }
+
+@keyframes cover {
+  from { transform: translateX(calc(-100% * var(--direction))) skewX(-16deg); }
+  to { transform: translateX(0) skewX(-16deg); }
+}
+@keyframes clear {
+  from { transform: translateX(0) skewX(-16deg); }
+  to { transform: translateX(calc(100% * var(--direction))) skewX(-16deg); }
+}

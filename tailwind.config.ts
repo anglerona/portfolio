@@ -23,7 +23,6 @@ const config: Config = {
         ink: "#0b0b14", // text/primary, border/strong
         muted: "#5b6275", // text/secondary
         paper: "#ffffff", // bg/page
-        sky: "#7ccbf4", // page-title accent shape
         mist: "#f2f5fb", // bg/surface (image frames, placeholders)
         line: "#e3e8f2", // border/default
         brand: "#1a48cc", // text/link, accent/default

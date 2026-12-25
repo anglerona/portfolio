@@ -1,0 +1,144 @@
+/* Styled mode home. Sizes are Figma px times --u, so the menu scales with the screen.
+   cqw/cqh are percentages of the box it fills, set up in mode-stage.module.css. */
+.home {
+  --u: min(100cqw / 1920, 100cqh / 1080);
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(#5ac1f9, #306cd2 38%, #0e20b2 75%, #0103a9);
+  color: #fff;
+  font-style: italic;
+}
+.home img { border: 0; }
+
+.scene, .canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.still { position: absolute; top: 0; left: 2%; width: auto; height: 100%; max-width: none; }
+
+.menu {
+  position: absolute;
+  left: 46.9%;
+  top: calc(50% - 380 * var(--u));
+  width: calc(700 * var(--u));
+  height: calc(760 * var(--u));
+}
+.word {
+  position: absolute;
+  left: calc(var(--wx) * var(--u));
+  top: calc(var(--wy) * var(--u));
+  transform: translate(-50%, -50%) rotate(var(--wr));
+  font-family: var(--font-styled), sans-serif;
+  font-size: calc(112 * var(--u));
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--idle);
+}
+.word[data-selected] { z-index: 1; font-size: calc(125.44 * var(--u)); color: #07070f; }
+/* No focus ring: the focused word is always the highlighted one. */
+.word:focus-visible { outline: none; }
+.label { position: relative; }
+.pink, .white, .red { position: absolute; visibility: hidden; }
+.pink { inset: -0.16% -12% 6.44% -42%; }
+.white { inset: 7.76% -6% 13.04% -34%; }
+/* The part of the word that overlaps the pink triangle turns red. */
+.red {
+  inset: 0;
+  color: #e3242b;
+  clip-path: polygon(-42% 81.7%, 112% -0.2%, 95% 93.6%);
+}
+.word[data-selected] :is(.pink, .white, .red) { visibility: inherit; }
+.word[data-selected] :is(.pink, .white) { animation: slash 0.18s ease-out; transform-origin: 0 85%; }
+@keyframes slash { from { transform: scaleX(0.2); opacity: 0; } }
+
+.hud {
+  position: absolute;
+  right: calc(64 * var(--u));
+  bottom: calc(56 * var(--u));
+  width: calc(560 * var(--u));
+  font-family: var(--font-styled), sans-serif;
+}
+.description { font-size: calc(40 * var(--u)); font-weight: 700; line-height: 1.1; }
+.rule { height: max(2px, 3 * var(--u)); margin: calc(6 * var(--u)) 0; background: #fff; }
+.command { font-size: max(12px, 16 * var(--u)); font-weight: 600; line-height: 1.2; }
+.prompts { display: flex; gap: calc(32 * var(--u)); padding-top: calc(16 * var(--u)); }
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  font-family: var(--font-styled), sans-serif;
+  font-size: calc(36 * var(--u));
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.prompt:hover { color: #c9f3ff; }
+.prompt:focus-visible { outline: none; color: #c9f3ff; text-decoration: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.2em; }
+.badge {
+  display: grid;
+  place-items: center;
+  width: calc(42 * var(--u));
+  height: calc(42 * var(--u));
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 calc(3 * var(--u)) 0 #08080f59;
+}
+.badge img { width: 52%; height: 52%; }
+/* With a mouse there's most likely a keyboard, so show the key to press. Touch screens keep the icon. */
+.key {
+  display: none;
+  padding: calc(9 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: #fff;
+  box-shadow: 0 calc(4 * var(--u)) 0 #7accf2;
+  color: #0a1a5c;
+  font-family: inherit;
+  font-size: max(12px, 22 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .key { display: block; }
+  .badge { display: none; }
+}
+
+/* Phones and upright tablets: the figure hangs in the top half with the menu below her.
+   Keep this ratio in step with layout() in scene.ts. */
+@container (max-aspect-ratio: 9/10) {
+  .home { --u: min(100cqw / 375, 100cqh / 812); }
+  .menu {
+    left: calc(50% - 167.5 * var(--u));
+    top: calc(418 * var(--u));
+    width: calc(335 * var(--u));
+    height: calc(322 * var(--u));
+  }
+  .word {
+    left: calc(var(--tx) * var(--u));
+    top: calc(var(--ty) * var(--u));
+    transform: translate(-50%, -50%) rotate(var(--tr));
+    font-size: calc(65.2 * var(--u));
+  }
+  .word[data-selected] { font-size: calc(73 * var(--u)); }
+  .hud {
+    left: calc(50% - 167.5 * var(--u));
+    right: auto;
+    bottom: calc(14 * var(--u));
+    width: calc(335 * var(--u));
+  }
+  .description { font-size: calc(24 * var(--u)); }
+  /* Phones don't need to be told about Enter, but keep a way back out. */
+  .prompts { position: absolute; right: 0; bottom: 0; gap: calc(16 * var(--u)); padding: 0; }
+  .prompt { min-height: 24px; font-size: calc(16 * var(--u)); }
+  .key { padding: calc(4 * var(--u)) calc(7 * var(--u)); border-radius: calc(4 * var(--u)); box-shadow: 0 calc(2 * var(--u)) 0 #7accf2; font-size: calc(12 * var(--u)); }
+  @media not all and (hover: hover) and (pointer: fine) {
+    .prompt:first-child { display: none; }
+  }
+  .badge { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+  .still { left: calc(50% - 170 * var(--u)); height: calc(383 * var(--u)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word[data-selected] :is(.pink, .white) { animation: none; }
+}

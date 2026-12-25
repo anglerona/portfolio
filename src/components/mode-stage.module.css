@@ -1,0 +1,28 @@
+/* The Styled screen, still and at the back. Its own container, so its sizes follow this box. */
+.styled {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  container-type: size;
+  visibility: hidden;
+}
+.styled[data-shown] { visibility: visible; }
+
+.page { display: flex; min-height: 100vh; flex-direction: column; }
+
+/* The Simple page while it isn't scrolling normally. It looks the same as before it was pinned,
+   including the space for the scrollbar. Below the mode switch (45), so the switch stays put. */
+.sheet:not([data-place="flow"]) {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  overflow: hidden;
+  padding-right: var(--scrollbar, 0px);
+  background: #fff;
+  transition: transform 0.6s cubic-bezier(0.5, 0, 0.1, 1);
+}
+.sheet[data-place="up"] { transform: translateY(-101%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet:not([data-place="flow"]) { transition: none; }
+}
