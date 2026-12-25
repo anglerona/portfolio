@@ -70,6 +70,8 @@ export interface CodeProject {
   description: string;
   github: string;
   liveSite?: string;
+  /** A 1200 x 750 picture from public/projects/. Shown in Styled mode. */
+  image?: { src: string; alt: string };
   /** Shown in Styled mode. */
   technologies?: string[];
 }
@@ -77,19 +79,28 @@ export interface CodeProject {
 /** Coding projects. Cards with links for now; write-up pages can be added later. */
 export const CODE_PROJECTS: CodeProject[] = [
   {
-    name: "SASA-LELE",
+    name: "Tiao Qi",
     description:
-      "Full-stack, user-authenticated platform for sales and inventory management with interactive data visualizations.",
-    github: "https://github.com/anglerona/sasa-lele",
-    liveSite: "https://sasa-lele.vercel.app/",
-    technologies: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Django", "MongoDB"],
+      "Chinese checkers for the browser. Play solo, with a friend on the same computer, or online in real time with a room code.",
+    github: "https://github.com/anglerona/tiao-qi",
+    image: { src: "/projects/tiao-qi.webp", alt: "A star-shaped Chinese checkers board with green and purple pieces, with the game controls along the bottom" },
+    technologies: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Python", "FastAPI", "WebSockets"],
   },
   {
     name: "Portfolio Website",
     description: "The site you're on: a developer and design portfolio.",
     github: "https://github.com/anglerona/portfolio",
     liveSite: "https://anglerona.vercel.app/",
+    image: { src: "/projects/portfolio-styled.webp", alt: "The Styled home menu, with a blue-haired character hanging upside down" },
     technologies: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    name: "Alonatanuki",
+    description: "My art portfolio: a gallery of illustrations, stickers, charms and animated profile pictures.",
+    github: "https://github.com/anglerona/alonatanuki",
+    liveSite: "https://alonatanuki.vercel.app/",
+    image: { src: "/projects/alonatanuki.webp", alt: "The pink home page of alonatanuki, with a chibi profile picture" },
+    technologies: ["JavaScript", "React", "Vite", "CSS"],
   },
   {
     name: "BulbasaurBot",

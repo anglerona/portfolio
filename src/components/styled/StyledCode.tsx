@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useState, type ReactNode } from "react";
 import { CODE_PROJECTS, EXPERIENCE } from "@/data/code";
 import Arrow from "./Arrow";
@@ -20,7 +21,7 @@ const JOBS = EXPERIENCE.reduce<{ company: string; role: string; dates: string[];
 
 const VIEWS = ["Experience", "Projects"] as const;
 
-type Card = { title: string; meta?: ReactNode; body: ReactNode };
+type Card = { title: string; meta?: ReactNode; body: ReactNode; image?: { src: string; alt: string } };
 
 const JOB_CARDS: Card[] = JOBS.map(({ company, role, dates, highlights, technologies }) => ({
   title: company,
@@ -49,10 +50,14 @@ const JOB_CARDS: Card[] = JOBS.map(({ company, role, dates, highlights, technolo
   ),
 }));
 
-const PROJECT_CARDS: Card[] = CODE_PROJECTS.map(({ name, description, technologies, github, liveSite }) => ({
+const PROJECT_CARDS: Card[] = CODE_PROJECTS.map(({ name, description, technologies, github, liveSite, image }) => ({
   title: name,
+  image,
   body: (
     <>
+      {image && (
+        <Image src={image.src} alt={image.alt} width={1200} height={750} sizes="90vw" className={styles.shotInside} />
+      )}
       <p className={styles.blurb}>{description}</p>
       {technologies && <p className={styles.tech}>{technologies.join(" · ")}</p>}
       <div className={styles.buttons}>
@@ -81,7 +86,7 @@ function Wheel({ cards }: { cards: Card[] }) {
 
   return (
     <div className={styles.track} style={{ ["--steps" as string]: cards.length - 1 }}>
-      <div ref={wheel} className={styles.wheel}>
+      <div ref={wheel} className={styles.wheel} data-pictures={cards.some(({ image }) => image) ? "" : undefined}>
         <ul className={styles.pieces} style={{ ["--at" as string]: Math.max(0, at) }}>
           {cards.map(({ title, meta, body }, i) => {
             const isOpen = at === i;
@@ -119,6 +124,14 @@ function Wheel({ cards }: { cards: Card[] }) {
             );
           })}
         </ul>
+        {cards.map(
+          ({ title, image }, i) =>
+            image && (
+              <div key={title} className={styles.shot} data-on={at === i ? "" : undefined}>
+                <Image src={image.src} alt={image.alt} width={1200} height={750} sizes="40vw" />
+              </div>
+            ),
+        )}
       </div>
     </div>
   );
