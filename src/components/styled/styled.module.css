@@ -75,19 +75,7 @@
 }
 .prompt:hover { color: #c9f3ff; }
 .prompt:focus-visible { outline: none; color: #c9f3ff; text-decoration: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.2em; }
-.badge {
-  display: grid;
-  place-items: center;
-  width: calc(42 * var(--u));
-  height: calc(42 * var(--u));
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 calc(3 * var(--u)) 0 #08080f59;
-}
-.badge img { width: 52%; height: 52%; }
-/* With a mouse there's most likely a keyboard, so show the key to press. Touch screens keep the icon. */
 .key {
-  display: none;
   padding: calc(9 * var(--u)) calc(14 * var(--u));
   border-radius: calc(8 * var(--u));
   background: #fff;
@@ -99,9 +87,10 @@
   line-height: 1;
   letter-spacing: 0;
 }
-@media (hover: hover) and (pointer: fine) {
-  .key { display: block; }
-  .badge { display: none; }
+/* Touch screens can't hover or press keys, so they get no description or key hints.
+   The mode switch is the way back out. */
+@media not all and (hover: hover) and (pointer: fine) {
+  .hud { display: none; }
 }
 
 /* Phones and upright tablets: the figure hangs in the top half with the menu below her.
@@ -121,21 +110,7 @@
     font-size: calc(65.2 * var(--u));
   }
   .word[data-selected] { font-size: calc(73 * var(--u)); }
-  .hud {
-    left: calc(50% - 167.5 * var(--u));
-    right: auto;
-    bottom: calc(14 * var(--u));
-    width: calc(335 * var(--u));
-  }
-  .description { font-size: calc(24 * var(--u)); }
-  /* Phones don't need to be told about Enter, but keep a way back out. */
-  .prompts { position: absolute; right: 0; bottom: 0; gap: calc(16 * var(--u)); padding: 0; }
-  .prompt { min-height: 24px; font-size: calc(16 * var(--u)); }
-  .key { padding: calc(4 * var(--u)) calc(7 * var(--u)); border-radius: calc(4 * var(--u)); box-shadow: 0 calc(2 * var(--u)) 0 #7accf2; font-size: calc(12 * var(--u)); }
-  @media not all and (hover: hover) and (pointer: fine) {
-    .prompt:first-child { display: none; }
-  }
-  .badge { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+  .hud { display: none; }
   .still { left: calc(50% - 170 * var(--u)); height: calc(383 * var(--u)); }
 }
 

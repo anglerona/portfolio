@@ -130,9 +130,6 @@ export default function StyledHome({ active, playing, onReady, onClose }: Props)
             className={styles.prompt}
           >
             <kbd className={styles.key}>Enter</kbd>
-            <span className={styles.badge}>
-              <Image src="/styled-art/icon-confirm.svg" alt="" width={22} height={22} priority />
-            </span>
             Open
           </Link>
           {/* Closing the menu goes back to Simple mode. */}
@@ -147,9 +144,6 @@ export default function StyledHome({ active, playing, onReady, onClose }: Props)
             }}
           >
             <kbd className={styles.key}>Esc</kbd>
-            <span className={styles.badge}>
-              <Image src="/styled-art/icon-close.svg" alt="" width={22} height={22} priority />
-            </span>
             Close
           </a>
         </div>
