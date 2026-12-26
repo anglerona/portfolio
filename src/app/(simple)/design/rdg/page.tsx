@@ -52,6 +52,7 @@ export default function RDGProperties() {
           <div>
             <SoloImage
               src={oldLogo}
+              priority
               alt="Old RDG logo"
               maxWidthClassName="max-w-md"
               // openInNewTab

@@ -49,6 +49,7 @@ export default function VeriaLabs() {
             <div className="grid gap-6 md:grid-cols-2 items-start">
               <SoloImage
                 src={banners[0]}
+                priority
                 alt="Daytime banner (light mode)"
                 maxWidthClassName="max-w-full"
               />
@@ -78,7 +79,7 @@ export default function VeriaLabs() {
         </ProjectSection>
 
         {/* FLOWERS */}
-        <ProjectSection eyebrow="Illustration" title="Oil-Paint Flower Set">
+        <ProjectSection eyebrow="Assets" title="Oil-Paint Flower Set">
           <div>
             <p className="text-muted mb-8">
               Painted four flower illustrations in an oil-paint style per the commissioner’s
@@ -99,7 +100,6 @@ export default function VeriaLabs() {
               alt="Times Square billboard featuring my flower illustrations"
               heightClassName="h-[420px] sm:h-[520px] md:h-[600px]"
               maxWidthClassName="max-w-5xl"
-              priority
             />
 
             <div className="mt-8">

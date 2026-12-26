@@ -70,6 +70,7 @@ export default function AnimusicEnsembles() {
                 </h3>
                 <SoloImage
                   src={aniExpoPoster}
+                  priority
                   alt="AniExpo Cosplay Photoshoot poster: two anime characters, one with pink hair and one with long teal twin-tails, making a heart shape with their arms. SLC Marketplace, November 7th, 2026, 7:00 to 9:00 PM."
                   maxWidthClassName="max-w-full"
                 />
@@ -133,7 +134,6 @@ export default function AnimusicEnsembles() {
                 alt="Final End of Term Concert poster"
                 heightClassName="h-[420px] sm:h-[520px] md:h-[600px]"
                 maxWidthClassName="max-w-5xl"
-                priority
               />
             </div>
           </div>
@@ -178,7 +178,6 @@ export default function AnimusicEnsembles() {
                 alt="Final AniCafe poster"
                 heightClassName="h-[420px] sm:h-[520px] md:h-[600px]"
                 maxWidthClassName="max-w-5xl"
-                priority
               />
             </div>
           </div>

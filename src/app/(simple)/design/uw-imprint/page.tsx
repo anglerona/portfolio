@@ -84,7 +84,7 @@ export default function UWImprint() {
                 they form one continuous scene that moves from winter into autumn
                 to show the change of seasons and change overall.
               </p>
-              <SoloImage src={decCoverSpread} alt={decCoverSpreadAlt} maxWidthClassName="max-w-full" />
+              <SoloImage priority src={decCoverSpread} alt={decCoverSpreadAlt} maxWidthClassName="max-w-full" />
             </div>
 
             <div>

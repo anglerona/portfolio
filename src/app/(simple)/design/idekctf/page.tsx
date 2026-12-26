@@ -142,11 +142,13 @@ export default function IdekCTF() {
               <SoloImage
                 src={bannersDayNight[0]}
                 alt="Day mode website banner"
+                sizes="(min-width: 768px) 36vw, 100vw"
                 maxWidthClassName="max-w-full"
               />
               <SoloImage
                 src={bannersDayNight[1]}
                 alt="Night mode website banner"
+                sizes="(min-width: 768px) 36vw, 100vw"
                 maxWidthClassName="max-w-full"
               />
             </div>
@@ -232,7 +234,7 @@ export default function IdekCTF() {
             <SoloImage
               src={retroAssetsSheet}
               alt="Retro-themed web assets sheet"
-              
+              sizes="512px"
               maxWidthClassName="max-w-lg"
             />
             <div className="mt-8">

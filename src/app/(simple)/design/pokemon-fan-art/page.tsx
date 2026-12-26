@@ -68,14 +68,14 @@ export default function PokemonFanArt() {
         </FadeInSection>
 
         {/* ILLUSTRATIONS */}
-        <ProjectSection eyebrow="Illustration" title="Fan Art Collection">
+        <ProjectSection eyebrow="Artwork" title="Fan Art Collection">
           <div>
             <p className="text-muted mb-8">
               Drew each Pokémon in a soft, rounded style, keeping the shapes
               simple so they still read clearly at keychain and sticker size.
             </p>
 
-            <ImageGallery images={artImages} alts={artAlts} />
+            <ImageGallery images={artImages} alts={artAlts} priority />
           </div>
         </ProjectSection>
 

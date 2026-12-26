@@ -47,6 +47,7 @@ export default function BroadwayStoreAll() {
           <div>
             <SoloImage
               src={oldLogo}
+              priority
               alt="Old Broadway Store-All logo"
               maxWidthClassName="max-w-md"
             />

@@ -46,6 +46,7 @@ export default function FlappyPenguin() {
 
           <SoloImage
             src={initialSketch}
+            priority
             alt="Initial sketch provided by developers"
             maxWidthClassName="max-w-lg"
             // openInNewTab
@@ -139,7 +140,6 @@ export default function FlappyPenguin() {
             src={mockup}
             alt="Gameplay mockup"
             maxWidthClassName="max-w-6xl"
-            priority
             // openInNewTab
           />
 

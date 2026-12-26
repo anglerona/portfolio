@@ -48,6 +48,9 @@ const nextConfig = {
       return [{ source: "/dev", destination: "/code", permanent: true }];
     },
     images: {
+        // Keep resized copies for 31 days instead of making them again after a minute.
+        // When swapping a picture, give the new file a new name so the old copy isn't shown.
+        minimumCacheTTL: 60 * 60 * 24 * 31,
         domains: [
           "api.microlink.io", // Microlink Image Preview
         ],

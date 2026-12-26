@@ -9,21 +9,29 @@ import X from "@/assets/x.svg";
 
 // Thumbnail and full-size `sizes` are shared between the grid, the viewer and the
 // preloads, so the browser picks the exact same files and reuses its cache.
-const THUMB_SIZES = "(min-width: 1200px) 33vw, (min-width: 768px) 40vw, 80vw";
+const THUMB_SIZES = {
+  1: "(min-width: 1024px) 73vw, 100vw",
+  2: "(min-width: 1024px) 36vw, (min-width: 768px) 40vw, 80vw",
+  3: "(min-width: 1200px) 25vw, (min-width: 768px) 40vw, 80vw",
+};
 const FULL_SIZES = "(min-width: 1024px) 75vw, 100vw";
 
 interface ImageGalleryProps {
   images: string[];
   /** Optional descriptions for each image (same order as `images`). */
   alts?: string[];
-  columns?: 2 | 3;
+  columns?: 1 | 2 | 3;
+  /** For the first pictures on a page only: load the first one before everything else. */
+  priority?: boolean;
 }
 
 const ImageGallery: React.FC<ImageGalleryProps> = ({
   images,
   alts,
   columns = 3,
+  priority = false,
 }) => {
+  const thumbSizes = THUMB_SIZES[columns];
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   // Thumbnail being hovered/focused: start fetching its full-size version early.
   const [warmIndex, setWarmIndex] = useState<number | null>(null);
@@ -114,7 +122,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
       {/* Responsive Horizontal Scroll on Mobile, Grid on Larger Screens */}
       <div
         className={`flex lg:grid ${
-          columns === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+          { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3" }[columns]
         } scrollbar-hide gap-4 items-start overflow-x-auto lg:overflow-visible flex-nowrap lg:flex-wrap`}
       >
         {images.map((image, index) => (
@@ -124,7 +132,9 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
             ref={(el) => {
               thumbRefs.current[index] = el;
             }}
-            className="cursor-zoom-in flex-shrink-0 w-[80%] sm:w-[60%] md:w-[40%] lg:w-full overflow-hidden"
+            className={`cursor-zoom-in flex-shrink-0 ${
+              columns === 1 ? "w-full" : "w-[80%] sm:w-[60%] md:w-[40%] lg:w-full"
+            } overflow-hidden`}
             onClick={() => openImage(index)}
             onPointerEnter={() => setWarmIndex(index)}
             onFocus={() => setWarmIndex(index)}
@@ -135,9 +145,9 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
               alt=""
               width={1200}
               height={1200}
-              sizes={THUMB_SIZES}
+              sizes={thumbSizes}
               className="w-full h-full object-cover"
-              priority={index === 0}
+              priority={priority && index === 0}
             />
           </button>
         ))}
@@ -200,7 +210,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
               alt=""
               aria-hidden="true"
               fill
-              sizes={THUMB_SIZES}
+              sizes={thumbSizes}
               loading="eager"
               className="border-0 object-contain"
             />

@@ -151,6 +151,7 @@ export default function WaterlooQuantClub() {
               <SoloImage
                 dark
                 src={fall26Assets[0]}
+                priority
                 alt="Fall 2026 Waterloo Quant Club visual assets featuring dice and playing cards"
               />
             </div>
@@ -263,6 +264,7 @@ export default function WaterlooQuantClub() {
                       alt="Waterloo Quant Club logo mark"
                       width={500}
                       height={500}
+                      sizes="144px"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -274,6 +276,7 @@ export default function WaterlooQuantClub() {
                     alt="WQC logo lockup"
                     width={2400}
                     height={1200}
+                    sizes="(min-width: 768px) 62vw, 100vw"
                     className="w-full h-auto object-contain"
                   />
                 </div>
@@ -298,6 +301,7 @@ export default function WaterlooQuantClub() {
                     alt="Waterloo Quant Club assets sheet"
                     width={2000}
                     height={1400}
+                    sizes="(min-width: 768px) 62vw, 100vw"
                     className="w-full h-auto object-contain"
                   />
                 </div>
@@ -316,7 +320,6 @@ export default function WaterlooQuantClub() {
               <SoloImage
                 src={winterStyleGuide[0]}
                 alt="Waterloo Quant Club style guide"
-                priority
               />
             </div>
 
@@ -365,6 +368,7 @@ export default function WaterlooQuantClub() {
                       alt="Welcome screen page design"
                       width={1600}
                       height={1200}
+                      sizes="(min-width: 768px) 36vw, 100vw"
                       className="h-auto w-full object-contain md:h-full md:w-auto"
                     />
                   </div>
@@ -377,6 +381,7 @@ export default function WaterlooQuantClub() {
                       alt="Banner design"
                       width={1600}
                       height={1200}
+                      sizes="(min-width: 768px) 36vw, 100vw"
                       className="h-auto w-full object-contain md:h-full md:w-auto"
                     />
                   </div>

@@ -6,7 +6,10 @@ interface SoloImageProps {
   alt: string;
   maxWidthClassName?: string;
   heightClassName?: string;
+  /** For the first picture on a page only: load it before everything else. */
   priority?: boolean;
+  /** How wide the picture is shown, so the browser doesn't download a bigger file than it needs. */
+  sizes?: string;
   openInNewTab?: boolean;
   caption?: string;
   /** Use a dark frame for light artwork on a transparent background. */
@@ -20,6 +23,7 @@ export default function SoloImage({
   heightClassName = "h-full",
   maxWidthClassName = "",
   priority = false,
+  sizes = "(min-width: 1024px) 62vw, 100vw",
   openInNewTab = false,
   caption,
   dark = false,
@@ -38,7 +42,7 @@ export default function SoloImage({
         alt={alt}
         width={2400}
         height={1600}
-        sizes="(min-width: 1440px) 1280px, 100vw"
+        sizes={sizes}
         className="h-full w-auto max-w-full object-contain"
         priority={priority}
       />
