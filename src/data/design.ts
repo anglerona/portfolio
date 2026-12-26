@@ -1,11 +1,5 @@
-export const DESIGN_TAGS = [
-  "Branding",
-  "Illustration",
-  "Game assets",
-  "UI/UX",
-  "Merch",
-  "Social media",
-] as const;
+/** Project labels, in the order their filter chips appear on the Design page (after "All"). */
+export const DESIGN_TAGS = ["UI/UX", "Social Media", "Merch", "Web Assets", "Game Assets", "Branding", "Editorial"] as const;
 
 export type DesignTag = (typeof DESIGN_TAGS)[number];
 
@@ -36,7 +30,7 @@ const PROJECTS: DesignProject[] = [
     imageWidth: 4800,
     imageHeight: 2436,
     slug: "wqc",
-    tags: ["Branding", "UI/UX", "Social media", "Merch"],
+    tags: ["Branding", "UI/UX", "Social Media", "Merch"],
     updatedAt: "2026-11-06",
   },
   {
@@ -56,7 +50,7 @@ const PROJECTS: DesignProject[] = [
     imageWidth: 2043,
     imageHeight: 1685,
     slug: "idekctf",
-    tags: ["Merch", "Illustration", "UI/UX"],
+    tags: ["Merch", "Web Assets", "UI/UX"],
     updatedAt: "2025-07-31",
   },
   {
@@ -66,7 +60,7 @@ const PROJECTS: DesignProject[] = [
     imageWidth: 2560,
     imageHeight: 1589,
     slug: "chasepixel",
-    tags: ["Illustration", "Branding"],
+    tags: ["Web Assets"],
     updatedAt: "2024-04-14",
   },
   {
@@ -76,7 +70,7 @@ const PROJECTS: DesignProject[] = [
     imageWidth: 2560,
     imageHeight: 1810,
     slug: "animusic-ensembles",
-    tags: ["Illustration", "Social media", "Merch"],
+    tags: ["Social Media", "Merch"],
     updatedAt: "2026-11-06",
   },
   {
@@ -86,7 +80,7 @@ const PROJECTS: DesignProject[] = [
     imageWidth: 2560,
     imageHeight: 2560,
     slug: "shiny-octo-potato",
-    tags: ["Illustration", "Game assets"],
+    tags: ["Game Assets"],
     updatedAt: "2024-01-19",
   },
   {
@@ -97,7 +91,7 @@ const PROJECTS: DesignProject[] = [
     imageHeight: 1676,
     slug: "flappy-penguin",
     hidden: true,
-    tags: ["Illustration", "Game assets"],
+    tags: ["Game Assets"],
     updatedAt: "2024-11-08",
   },
   {
@@ -107,7 +101,7 @@ const PROJECTS: DesignProject[] = [
     imageWidth: 2560,
     imageHeight: 1440,
     slug: "veria-labs",
-    tags: ["Illustration"],
+    tags: ["Web Assets"],
     updatedAt: "2025-01-04",
   },
   {
@@ -118,7 +112,7 @@ const PROJECTS: DesignProject[] = [
     imageHeight: 2681,
     slug: "ottersec",
     hidden: true,
-    tags: ["Illustration", "Merch"],
+    tags: ["Merch"],
     updatedAt: "2025-08-15",
   },
   {
@@ -149,7 +143,7 @@ const PROJECTS: DesignProject[] = [
     imageHeight: 500,
     coverAlt: "Catch My Drift cover: the heart-shaped logo next to a pink-haired character on the beach",
     slug: "catch-my-drift",
-    tags: ["Illustration", "Game assets"],
+    tags: ["Game Assets"],
     updatedAt: "2026-10-28",
   },
   {
@@ -160,18 +154,18 @@ const PROJECTS: DesignProject[] = [
     imageHeight: 2000,
     coverAlt: "Pokémon keychains made from the fan art illustrations",
     slug: "pokemon-fan-art",
-    tags: ["Illustration", "Merch"],
+    tags: ["Merch"],
     updatedAt: "2026-08-01",
   },
   {
     name: "Miscellaneous",
-    description: "Social media graphics and event posters for Crafts4Charity, MathSoc, and the Computer Science Club.",
+    description: "Social media graphics, event posters, and stickers for Crafts4Charity, MathSoc, and the Computer Science Club.",
     imageUrl: "/misc-c4c-creators-market-f26.webp",
     imageWidth: 2000,
     imageHeight: 2500,
     coverAlt: "Creators' Market poster illustrated with coffee cups and a pink instant camera",
     slug: "miscellaneous",
-    tags: ["Social media", "Illustration"],
+    tags: ["Social Media"],
     // One day earlier than WQC/Animusic so it sorts just after them.
     updatedAt: "2026-11-05",
   },
@@ -183,7 +177,7 @@ const PROJECTS: DesignProject[] = [
     imageHeight: 2000,
     coverAlt: "Imprint December 2026 cover: a Canada goose among orange autumn leaves on a sunlit hillside",
     slug: "uw-imprint",
-    tags: ["Illustration"],
+    tags: ["Editorial"],
     updatedAt: "2026-12-14",
   },
 ];
