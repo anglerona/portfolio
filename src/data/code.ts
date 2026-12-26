@@ -83,6 +83,7 @@ export const CODE_PROJECTS: CodeProject[] = [
     description:
       "Chinese checkers for the browser. Play solo, with a friend on the same computer, or online in real time with a room code.",
     github: "https://github.com/anglerona/tiao-qi",
+    liveSite: "https://tiao-qi.vercel.app/",
     image: { src: "/projects/tiao-qi.webp", alt: "A star-shaped Chinese checkers board with green and purple pieces, with the game controls along the bottom" },
     technologies: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Python", "FastAPI", "WebSockets"],
   },
