@@ -21,7 +21,7 @@ const JOBS = EXPERIENCE.reduce<{ company: string; role: string; dates: string[];
 
 const VIEWS = ["Experience", "Projects"] as const;
 
-type Card = { title: string; meta?: ReactNode; body: ReactNode; image?: { src: string; alt: string } };
+type Card = { title: string; note?: string; meta?: ReactNode; body: ReactNode; image?: { src: string; alt: string } };
 
 const JOB_CARDS: Card[] = JOBS.map(({ company, role, dates, highlights, technologies }) => ({
   title: company,
@@ -50,8 +50,9 @@ const JOB_CARDS: Card[] = JOBS.map(({ company, role, dates, highlights, technolo
   ),
 }));
 
-const PROJECT_CARDS: Card[] = CODE_PROJECTS.map(({ name, description, technologies, github, liveSite, image }) => ({
+const PROJECT_CARDS: Card[] = CODE_PROJECTS.map(({ name, note, description, technologies, github, liveSite, image }) => ({
   title: name,
+  note,
   image,
   body: (
     <>
@@ -60,20 +61,24 @@ const PROJECT_CARDS: Card[] = CODE_PROJECTS.map(({ name, description, technologi
       )}
       <p className={styles.blurb}>{description}</p>
       {technologies && <p className={styles.tech}>{technologies.join(" · ")}</p>}
-      <div className={styles.buttons}>
-        <a href={github} target="_blank" rel="noopener noreferrer" className={styles.button}>
-          GitHub
-          <Arrow to="out" />
-          <span className="sr-only"> for {name} (opens in a new tab)</span>
-        </a>
-        {liveSite && (
-          <a href={liveSite} target="_blank" rel="noopener noreferrer" className={styles.button} data-kind="outline">
-            Live site
-            <Arrow to="out" />
-            <span className="sr-only"> for {name} (opens in a new tab)</span>
-          </a>
-        )}
-      </div>
+      {(github || liveSite) && (
+        <div className={styles.buttons}>
+          {github && (
+            <a href={github} target="_blank" rel="noopener noreferrer" className={styles.button}>
+              GitHub
+              <Arrow to="out" />
+              <span className="sr-only"> for {name} (opens in a new tab)</span>
+            </a>
+          )}
+          {liveSite && (
+            <a href={liveSite} target="_blank" rel="noopener noreferrer" className={styles.button} data-kind="outline">
+              Live site
+              <Arrow to="out" />
+              <span className="sr-only"> for {name} (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+      )}
     </>
   ),
 }));
@@ -88,7 +93,7 @@ function Wheel({ cards }: { cards: Card[] }) {
     <div className={styles.track} style={{ ["--steps" as string]: cards.length - 1 }}>
       <div ref={wheel} className={styles.wheel} data-pictures={cards.some(({ image }) => image) ? "" : undefined}>
         <ul className={styles.pieces} style={{ ["--at" as string]: Math.max(0, at) }}>
-          {cards.map(({ title, meta, body }, i) => {
+          {cards.map(({ title, note, meta, body }, i) => {
             const isOpen = at === i;
             const panel = `${id}${i}`;
             return (
@@ -112,7 +117,10 @@ function Wheel({ cards }: { cards: Card[] }) {
                       if (isPinned() && e.currentTarget.matches(":focus-visible")) turnTo(i);
                     }}
                   >
-                    <strong>{title}</strong>
+                    <strong>
+                      {title}
+                      {note && <small> ({note})</small>}
+                    </strong>
                     {meta}
                     <span className={styles.sign} aria-hidden="true" />
                   </button>

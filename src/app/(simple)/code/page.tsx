@@ -39,23 +39,30 @@ export default function Code() {
               className="flex flex-col gap-3 border-b border-line py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
             >
               <div className="max-w-[720px]">
-                <h3 className="card-title">{project.name}</h3>
+                <h3 className="card-title">
+                  {project.name}
+                  {project.note && ` (${project.note})`}
+                </h3>
                 <p className="mt-1 text-[15px] leading-[23px] text-muted">{project.description}</p>
               </div>
-              <ul className="flex shrink-0 gap-5 text-sm font-medium text-ink sm:pt-1">
-                <li>
-                  <ExternalLink href={project.github} className="hover:underline underline-offset-4">
-                    GitHub<span className="sr-only"> for {project.name}</span>
-                  </ExternalLink>
-                </li>
-                {project.liveSite && (
-                  <li>
-                    <ExternalLink href={project.liveSite} className="hover:underline underline-offset-4">
-                      Live site<span className="sr-only"> for {project.name}</span>
-                    </ExternalLink>
-                  </li>
-                )}
-              </ul>
+              {(project.github || project.liveSite) && (
+                <ul className="flex shrink-0 gap-5 text-sm font-medium text-ink sm:pt-1">
+                  {project.github && (
+                    <li>
+                      <ExternalLink href={project.github} className="hover:underline underline-offset-4">
+                        GitHub<span className="sr-only"> for {project.name}</span>
+                      </ExternalLink>
+                    </li>
+                  )}
+                  {project.liveSite && (
+                    <li>
+                      <ExternalLink href={project.liveSite} className="hover:underline underline-offset-4">
+                        Live site<span className="sr-only"> for {project.name}</span>
+                      </ExternalLink>
+                    </li>
+                  )}
+                </ul>
+              )}
             </li>
           ))}
         </ul>

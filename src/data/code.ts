@@ -67,8 +67,11 @@ export const EXPERIENCE: Experience[] = [
 
 export interface CodeProject {
   name: string;
+  /** Shown in brackets after the name. */
+  note?: string;
   description: string;
-  github: string;
+  /** Leave out while the repository is private. */
+  github?: string;
   liveSite?: string;
   /** A 1200 x 750 picture from public/projects/. Shown in Styled mode. */
   image?: { src: string; alt: string };
@@ -78,6 +81,14 @@ export interface CodeProject {
 
 /** Coding projects. Cards with links for now; write-up pages can be added later. */
 export const CODE_PROJECTS: CodeProject[] = [
+  {
+    name: "DocuDrafter",
+    note: "Capstone Project",
+    description:
+      "Document drafting for an accounting firm, starting with engagement letters. Pick a template, answer a few questions, and download a finished Word document, with client details never leaving the browser.",
+    image: { src: "/projects/docudrafter.webp", alt: "The Create a template page, with a template name, a document type, and a choice to upload a Word document or start from scratch" },
+    technologies: ["TypeScript", "React", "Vite", "Node.js", "Hono", "SQLite", "Drizzle"],
+  },
   {
     name: "Tiao Qi",
     description:
