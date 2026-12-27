@@ -46,7 +46,8 @@ const LAYERS: Layer[] = [
   { file: "person", box: [0, 66, 2496, 5000] },
   { file: "ribbon-tails", box: [1242, 2336, 1891, 3881], sway: { root: [1500, 2420], dir: [0.1, 0.995], len: 1450, amp: 70, speed: 1.35, phase: 2.2 } },
   { file: "ribbon-loops", box: [1420, 2206, 2603, 3449], sway: { root: [1500, 2380], dir: [0.7, 0.714], len: 1350, amp: 60, speed: 1.2, phase: 0.6 } },
-  { file: "hair-bangs", box: [1252, 0, 2767, 1106], water: HAIR_DEPTH, sway: { root: [2000, 420], dir: [0.1, 0.995], len: 700, amp: 14, speed: 1.05, phase: 0.4 } },
+  // Timed so the curl by her far eye swings with the hair right behind it.
+  { file: "hair-bangs", box: [1225, 0, 2790, 1060], water: HAIR_DEPTH, sway: { root: [2000, 250], dir: [0.1, 0.995], len: 800, amp: 34, speed: 1.15, phase: 2.35 } },
   { file: "hair-left", box: [1008, 0, 1946, 1896], water: HAIR_DEPTH, sway: { root: [1200, 800], dir: [0.35, 0.937], len: 1250, amp: 48, speed: 1.05, phase: 3.0 } },
   { file: "cord-front", box: [456, 1186, 1439, 5000], water: 0, sway: { root: [1290, 1330], dir: [-0.15, 0.989], len: 1700, amp: 42, speed: 0.85, phase: 1.7, loose: 70 } },
 ];
