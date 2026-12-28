@@ -86,7 +86,6 @@ The chosen mode is saved in a cookie. The middleware reads it and sends the matc
 
 - [ ] Water ripples
 - [ ] Add music
-- [ ] Remove unused packages
 - [ ] Add link preview images
 - [ ] Add a sitemap and robots.txt
 - [ ] Sort images into a folder per project
