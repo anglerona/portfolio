@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 
+// "block" leaves a brief gap while a font arrives, instead of showing Arial first and then changing.
 const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
+  display: "block",
 });
 
 // Headings: Montserrat Black (Simple/Display, Simple/Heading, Simple/Brand)
@@ -13,6 +15,7 @@ const montserrat = Montserrat({
   subsets: ["latin"],
   weight: "900",
   variable: "--font-montserrat",
+  display: "block",
 });
 
 export const metadata: Metadata = {

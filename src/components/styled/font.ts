@@ -6,4 +6,5 @@ export const styledFont = Montserrat({
   weight: ["600", "700", "900"],
   style: "italic",
   variable: "--font-styled",
+  display: "block",
 });
