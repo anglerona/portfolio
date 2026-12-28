@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSelectedLayoutSegments } from "next/navigati
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import ModeToggle from "@/components/ModeToggle";
 import ScreenWipe from "@/components/styled/ScreenWipe";
-import { NOT_FOUND, loadScreen } from "@/components/styled/StyledScreen";
+import { NOT_FOUND, loadHomeCode, loadScreen } from "@/components/styled/StyledScreen";
 import { MODE_COOKIE, STYLED_NOT_FOUND, modeFrom, publicPath, type Mode } from "@/data/mode";
 import styles from "./mode-stage.module.css";
 
@@ -17,9 +17,12 @@ const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffe
 const savedMode = () => modeFrom(document.cookie.match(new RegExp(`(?:^|; )${MODE_COOKIE}=(\\w+)`))?.[1]);
 
 /**
- * Holds both modes in one page, so switching never loads anything new. The Styled screen sits
- * still at the back, and the Simple page slides up off it or back down over it. The switch always leads to the other mode's
- * home page; ordinary links keep the mode.
+ * Holds both modes in one page. The Styled screen sits still at the back, and the Simple page slides
+ * up off it or back down over it. The switch always leads to the other mode's home page; ordinary
+ * links keep the mode.
+ *
+ * The Styled pictures are large, so in Simple mode they're only fetched once someone reaches for the
+ * switch. After that everything stays loaded.
  *
  * Where the Simple page is:
  * - "flow": an ordinary scrolling page
@@ -53,7 +56,10 @@ export default function ModeStage({ children, notFound: missing = false }: { chi
   const choice = useRef<string>();
 
   const onReady = useCallback(() => setReadyPath(screen), [screen]);
-  const prepare = useCallback(() => setMounted(true), []);
+  const prepare = useCallback(() => {
+    setMounted(true);
+    void loadScreen("/").catch(() => {}); // the scene shows a still picture if this didn't work
+  }, []);
 
   // Back in Simple mode: line up the Styled home screen again.
   useEffect(() => {
@@ -78,8 +84,9 @@ export default function ModeStage({ children, notFound: missing = false }: { chi
     setMode(styled ? "styled" : "simple");
   }, [path]);
 
-  // Set up the Styled screen out of sight once the page has settled, so the first switch is as quick
-  // as the rest. If the visitor is saving data, wait until they reach for the switch.
+  // Once the page has settled, get ready for what's likely next. In Styled mode that's the home menu,
+  // pictures and all. In Simple mode it's only the menu's code: the pictures wait until someone
+  // reaches for the switch. Visitors who are saving data get nothing early.
   useEffect(() => {
     const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
     if (connection?.saveData) return;
@@ -92,6 +99,7 @@ export default function ModeStage({ children, notFound: missing = false }: { chi
     const start = async () => {
       await whenIdle();
       if (cancelled) return;
+      if (choice.current !== "styled") return void (await loadHomeCode());
       await loadScreen("/");
       await whenIdle();
       if (!cancelled) prepare();
@@ -175,6 +183,7 @@ export default function ModeStage({ children, notFound: missing = false }: { chi
         mode={mode}
         look={place === "up" ? "styled" : "simple"}
         pinned={place !== "flow"}
+        waiting={mode === "styled" && place === "flow"}
         onChoose={notFound ? undefined : choose}
         onIntent={prepare}
         simpleRef={simpleLink}

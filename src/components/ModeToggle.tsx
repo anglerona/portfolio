@@ -10,6 +10,8 @@ type Props = {
   look: Mode;
   /** True while the page isn't scrolling normally, so has no space of its own for a scrollbar. */
   pinned: boolean;
+  /** True while Styled has been picked but is still loading. */
+  waiting: boolean;
   /** Without this, the two halves are ordinary links. */
   onChoose?: (next: Mode) => void;
   /** Someone looks likely to pick Styled. */
@@ -22,7 +24,7 @@ type Props = {
  * each mode's home page (src/middleware.ts handles ?mode=…), so they also work before the page's
  * scripts load.
  */
-export default function ModeToggle({ mode, look, pinned, onChoose, onIntent, simpleRef }: Props) {
+export default function ModeToggle({ mode, look, pinned, waiting, onChoose, onIntent, simpleRef }: Props) {
   const onClick = (e: MouseEvent<HTMLAnchorElement>, next: Mode) => {
     if (!onChoose || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -43,6 +45,7 @@ export default function ModeToggle({ mode, look, pinned, onChoose, onIntent, sim
           className={styles.toggle}
           data-on={mode}
           data-look={look}
+          data-waiting={waiting ? "" : undefined}
           onPointerEnter={onIntent}
           onPointerDown={onIntent}
         >

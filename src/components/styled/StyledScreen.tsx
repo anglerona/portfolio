@@ -41,6 +41,9 @@ export async function loadScreen(path: string) {
   await loaders[sectionOf(path)]?.();
 }
 
+/** Downloads just the home screen's code, which is small, and none of its pictures. */
+export const loadHomeCode = () => loaders.home();
+
 type Props = ScreenProps & {
   /** Animate the home scene. */
   playing: boolean;

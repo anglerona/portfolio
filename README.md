@@ -89,4 +89,3 @@ The chosen mode is saved in a cookie. The middleware reads it and sends the matc
 - [ ] Add link preview images
 - [ ] Add a sitemap and robots.txt
 - [ ] Sort images into a folder per project
-- [ ] Load Styled artwork only when it's needed
