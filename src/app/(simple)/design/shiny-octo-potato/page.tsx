@@ -30,7 +30,7 @@ export default function ShinyOctoPotato() {
         <ProjectSection eyebrow="Asset Pack" title="Fruit Sprites">
           <div>
             <SoloImage
-              src="/shinyocto.webp"
+              src="/design/shiny-octo-potato/shinyocto.webp"
               alt="Fruit sprite sheet for Shiny Octo Potato"
               heightClassName="h-[340px] sm:h-[420px] md:h-[480px]"
               maxWidthClassName="max-w-3xl"

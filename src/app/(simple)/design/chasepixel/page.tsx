@@ -6,8 +6,8 @@ import { CaseStudyBack, CaseStudyMain, CaseStudyNext, CaseStudyTags, CaseStudyTi
 import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
 
-const assetsSheet = "/chasepixel.webp";
-const paletteSheet = "/chasepixel-colors.png";
+const assetsSheet = "/design/chasepixel/chasepixel.webp";
+const paletteSheet = "/design/chasepixel/chasepixel-colors.png";
 
 export default function Chasepixel() {
   return (

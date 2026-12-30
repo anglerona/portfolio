@@ -8,21 +8,21 @@ import ImageGallery from "@/components/Gallery";
 import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
 
-const oldLogo = "/rdg-old-logo.webp";
+const oldLogo = "/design/rdg/rdg-old-logo.webp";
 
-const shortRIdeas = "/rdg-r-ideas.webp";
-const fullLogoIdeas = "/rdg-full-logo-ideas.png";
+const shortRIdeas = "/design/rdg/rdg-r-ideas.webp";
+const fullLogoIdeas = "/design/rdg/rdg-full-logo-ideas.png";
 
-const finalShortR = "/rdg-final-r.png";
-const finalFullLogo = "/rdg-final-rdg.png";
+const finalShortR = "/design/rdg/rdg-final-r.png";
+const finalFullLogo = "/design/rdg/rdg-final-rdg.png";
 
-const cardIdeas = "/rdg-business-card-ideas.webp";
-const finalCardFrontBack = "/rdg-business-card-final.webp";
+const cardIdeas = "/design/rdg/rdg-business-card-ideas.webp";
+const finalCardFrontBack = "/design/rdg/rdg-business-card-final.webp";
 
 const signs = [
-  "/rdg-for-sale-sign.png",
-  "/rdg-open-house-sign.png",
-  "/rdg-for-lease-sign.png",
+  "/design/rdg/rdg-for-sale-sign.png",
+  "/design/rdg/rdg-open-house-sign.png",
+  "/design/rdg/rdg-for-lease-sign.png",
 ];
 
 export default function RDGProperties() {

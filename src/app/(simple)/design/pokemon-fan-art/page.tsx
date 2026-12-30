@@ -32,13 +32,13 @@ const art: [string, string, string][] = [
   ["sinistcha", "Sinistcha", "in a matcha bowl with a bamboo whisk"],
   ["rotom", "Rotom", "with crackling electric wings"],
 ];
-const artImages = art.map(([slug]) => `/pokemon-fanart-${slug}.webp`);
+const artImages = art.map(([slug]) => `/design/pokemon-fan-art/pokemon-fanart-${slug}.webp`);
 const artAlts = art.map(([, name, desc]) => `${name} fan art, ${desc}`);
 
 const merch = [
-  "/pokemon-fanart-merch-keychains.webp",
-  "/pokemon-fanart-merch-stickers.webp",
-  "/pokemon-fanart-merch-charms.webp",
+  "/design/pokemon-fan-art/pokemon-fanart-merch-keychains.webp",
+  "/design/pokemon-fan-art/pokemon-fanart-merch-stickers.webp",
+  "/design/pokemon-fan-art/pokemon-fanart-merch-charms.webp",
 ];
 const merchAlts = [
   "Photo of a display of Pokémon keychains made from the illustrations, including Rowlet, Spheal, Snom, Jirachi, Magikarp, Gengar, Umbreon, Sylveon and Mimikyu",

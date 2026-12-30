@@ -7,12 +7,12 @@ import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
 import Image from "next/image";
 
-const initialSketch = "/flappy-initial-sketch.webp";
-const playerSpriteSheet = "/flappy-sprite-sheet.png";
-const titleScreen = "/flappy-title-screen.webp";
-const assetsSheet = "/flappy-assets-sheet.webp";
-const titleIdeas = "/flappy-title-ideas.webp";
-const mockup = "/flappy-mockup.webp";
+const initialSketch = "/design/flappy-penguin/flappy-initial-sketch.webp";
+const playerSpriteSheet = "/design/flappy-penguin/flappy-sprite-sheet.png";
+const titleScreen = "/design/flappy-penguin/flappy-title-screen.webp";
+const assetsSheet = "/design/flappy-penguin/flappy-assets-sheet.webp";
+const titleIdeas = "/design/flappy-penguin/flappy-title-ideas.webp";
+const mockup = "/design/flappy-penguin/flappy-mockup.webp";
 
 export default function FlappyPenguin() {
   return (

@@ -6,10 +6,10 @@ import { CaseStudyBack, CaseStudyMain, CaseStudyNext, CaseStudyTags, CaseStudyTi
 import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
 
-const sketchesSheet = "/ottersec-pin-sketches.webp";
-const colorVariationsSheet = "/ottersec-pin-color-variants.webp";
-const crossAttemptsSheet = "/ottersec-cross-attempts.webp";
-const finalPinDesign = "/ottersec-final-pin.png";
+const sketchesSheet = "/design/ottersec/ottersec-pin-sketches.webp";
+const colorVariationsSheet = "/design/ottersec/ottersec-pin-color-variants.webp";
+const crossAttemptsSheet = "/design/ottersec/ottersec-cross-attempts.webp";
+const finalPinDesign = "/design/ottersec/ottersec-final-pin.png";
 
 export default function OtterSec() {
   return (

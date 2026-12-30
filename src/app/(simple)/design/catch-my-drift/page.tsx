@@ -7,15 +7,15 @@ import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
 import ImageGallery from "@/components/Gallery";
 
-const titleScreen = "/catch-my-drift-title-screen.webp";
+const titleScreen = "/design/catch-my-drift/catch-my-drift-title-screen.webp";
 
 const screens = [
-  "/catch-my-drift-how-to-play.webp",
-  "/catch-my-drift-cutscene-1.webp",
-  "/catch-my-drift-cutscene-2.webp",
-  "/catch-my-drift-cutscene-3.webp",
-  "/catch-my-drift-gameplay.webp",
-  "/catch-my-drift-lose-screen.webp",
+  "/design/catch-my-drift/catch-my-drift-how-to-play.webp",
+  "/design/catch-my-drift/catch-my-drift-cutscene-1.webp",
+  "/design/catch-my-drift/catch-my-drift-cutscene-2.webp",
+  "/design/catch-my-drift/catch-my-drift-cutscene-3.webp",
+  "/design/catch-my-drift/catch-my-drift-gameplay.webp",
+  "/design/catch-my-drift/catch-my-drift-lose-screen.webp",
 ];
 const screenAlts = [
   "How to Play screen: a blue pop-up over the beach listing the controls: move with W, A, S, D, dodge rejections, catch hints, and shoot your shot",
@@ -28,10 +28,10 @@ const screenAlts = [
 
 // Character sprites (one image per in-game state)
 const womanSprites = [
-  "/catch-my-drift-sprite-woman-idle.webp",
-  "/catch-my-drift-sprite-woman-hit.webp",
-  "/catch-my-drift-sprite-woman-dejected.webp",
-  "/catch-my-drift-sprite-woman-defeated.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-woman-idle.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-woman-hit.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-woman-dejected.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-woman-defeated.webp",
 ];
 const womanSpriteAlts = [
   "Idle: the pink-haired woman sits on the sand, smiling and pointing at a small heart by her ear",
@@ -40,13 +40,13 @@ const womanSpriteAlts = [
   "Defeated: she holds her cheeks with heart-shaped eyes and a big smile",
 ];
 const playerSprites = [
-  "/catch-my-drift-sprite-player-default.webp",
-  "/catch-my-drift-sprite-player-forward.webp",
-  "/catch-my-drift-sprite-player-backwards.webp",
-  "/catch-my-drift-sprite-player-hit.webp",
-  "/catch-my-drift-sprite-player-catch-before.webp",
-  "/catch-my-drift-sprite-player-catch-after.webp",
-  "/catch-my-drift-sprite-player-defeat.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-player-default.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-player-forward.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-player-backwards.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-player-hit.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-player-catch-before.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-player-catch-after.webp",
+  "/design/catch-my-drift/catch-my-drift-sprite-player-defeat.webp",
 ];
 const playerSpriteAlts = [
   "Default: the blond surfer in sunglasses stands on his red surfboard, grinning and waving",
@@ -58,13 +58,13 @@ const playerSpriteAlts = [
   "Defeat: he slumps on his hands and knees with his broken sunglasses on the sand",
 ];
 
-const logo = "/catch-my-drift-logo.webp";
+const logo = "/design/catch-my-drift/catch-my-drift-logo.webp";
 
 const uiAssets = [
-  "/catch-my-drift-buttons.webp",
-  "/catch-my-drift-health-bars.webp",
-  "/catch-my-drift-popups.webp",
-  "/catch-my-drift-victory.webp",
+  "/design/catch-my-drift/catch-my-drift-buttons.webp",
+  "/design/catch-my-drift/catch-my-drift-health-bars.webp",
+  "/design/catch-my-drift/catch-my-drift-popups.webp",
+  "/design/catch-my-drift/catch-my-drift-victory.webp",
 ];
 const uiAssetAlts = [
   "Pink rounded buttons: Start, How to Play, Continue, Close, Retry, and a round stats button",

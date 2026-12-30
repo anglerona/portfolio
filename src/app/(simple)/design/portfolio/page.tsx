@@ -7,14 +7,14 @@ import ImageGallery from "@/components/Gallery";
 import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
 
-const styleGuide = "/style.png";
+const styleGuide = "/design/portfolio/style.png";
 const pages = [
-  "/home.webp",
-  "/dev.png",
-  "/design.webp",
-  "/designProject1.png",
-  "/designProject2.png",
-  "/gallery.png",
+  "/design/portfolio/home.webp",
+  "/design/portfolio/dev.png",
+  "/design/portfolio/design.webp",
+  "/design/portfolio/designProject1.png",
+  "/design/portfolio/designProject2.png",
+  "/design/portfolio/gallery.png",
 ];
 
 export default function Portfolio() {

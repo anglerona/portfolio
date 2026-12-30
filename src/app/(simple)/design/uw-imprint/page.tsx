@@ -9,16 +9,16 @@ import SoloImage from "@/components/SoloImage";
 
 // UW Imprint: December 2026 issue. The back cover (left) and front cover (right)
 // form one continuous wraparound illustration.
-const decCoverSpread = "/misc-imprint-dec2026-cover-spread.webp";
+const decCoverSpread = "/design/uw-imprint/misc-imprint-dec2026-cover-spread.webp";
 const decCoverSpreadAlt =
   "December 2026 Imprint wraparound cover, back cover on the left and front cover on the right: a snowy winter scene with a frosted tree and a Canada goose standing in the snow blends into a sunlit autumn hillside with orange trees and a second goose among the leaves";
 
 // UW Imprint: "What's going on in the locker room?" opinion piece, pages 14-17
 const lockerRoom = [
-  "/misc-imprint-lockerroom-p14.webp",
-  "/misc-imprint-lockerroom-p15.webp",
-  "/misc-imprint-lockerroom-p16.webp",
-  "/misc-imprint-lockerroom-p17.webp",
+  "/design/uw-imprint/misc-imprint-lockerroom-p14.webp",
+  "/design/uw-imprint/misc-imprint-lockerroom-p15.webp",
+  "/design/uw-imprint/misc-imprint-lockerroom-p16.webp",
+  "/design/uw-imprint/misc-imprint-lockerroom-p17.webp",
 ];
 const lockerRoomAlts = [
   "Page 14: the headline 'Opinion: What's going on in the locker room?' by Shawn Kouadio over a sketchy purple illustration of an empty locker room with a bench and a ceiling light",
@@ -29,10 +29,10 @@ const lockerRoomAlts = [
 
 // UW Imprint: November 2026 issue (cover + tarot feature, pages 15-17)
 const imprintNov = [
-  "/misc-imprint-nov2026-cover.webp",
-  "/misc-imprint-tarot-p15.webp",
-  "/misc-imprint-tarot-p16.webp",
-  "/misc-imprint-tarot-p17.webp",
+  "/design/uw-imprint/misc-imprint-nov2026-cover.webp",
+  "/design/uw-imprint/misc-imprint-tarot-p15.webp",
+  "/design/uw-imprint/misc-imprint-tarot-p16.webp",
+  "/design/uw-imprint/misc-imprint-tarot-p17.webp",
 ];
 const imprintNovAlts = [
   "Cover of the November 2026 issue of Imprint: a goose marionette hanging from strings against a purple, glowing background, with headlines along the bottom",
@@ -43,9 +43,9 @@ const imprintNovAlts = [
 
 // UW Imprint: October 2026 issue, "Matcha here, matcha there" feature, pages 10-12
 const imprint = [
-  "/misc-imprint-matcha-p10.webp",
-  "/misc-imprint-matcha-p11.webp",
-  "/misc-imprint-matcha-p12.webp",
+  "/design/uw-imprint/misc-imprint-matcha-p10.webp",
+  "/design/uw-imprint/misc-imprint-matcha-p11.webp",
+  "/design/uw-imprint/misc-imprint-matcha-p12.webp",
 ];
 const imprintAlts = [
   "Page 10 of the Imprint feature \"Matcha here, matcha there: Matcha boom explained\": the headline, introduction and a 'What is matcha?' section wrapped around an illustration of a bamboo whisk and a bowl of matcha",

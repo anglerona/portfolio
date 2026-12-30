@@ -9,80 +9,80 @@ import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
 
 // Branding
-const logos = ["/wqc-logo.png", "/wqc-logo-full.png"];
-const assetsSheet = ["/wqc-assets-sheet.webp"];
+const logos = ["/design/wqc/wqc-logo.png", "/design/wqc/wqc-logo-full.png"];
+const assetsSheet = ["/design/wqc/wqc-assets-sheet.webp"];
 
 // Winter 2026
-const winterStyleGuide = ["/wqc-styleguide.webp"];
+const winterStyleGuide = ["/design/wqc/wqc-styleguide.webp"];
 const winterInstagram = [
-  "/wqc-winter-ig-1.webp",
-  "/wqc-winter-ig-2.webp",
-  "/wqc-winter-ig-3.webp",
-  "/wqc-winter-ig-4.webp",
-  "/wqc-winter-ig-5.webp",
-  "/wqc-winter-ig-6.webp",
+  "/design/wqc/wqc-winter-ig-1.webp",
+  "/design/wqc/wqc-winter-ig-2.webp",
+  "/design/wqc/wqc-winter-ig-3.webp",
+  "/design/wqc/wqc-winter-ig-4.webp",
+  "/design/wqc/wqc-winter-ig-5.webp",
+  "/design/wqc/wqc-winter-ig-6.webp",
 ];
 const winterPoster = [
-  "/wqc-winter-poster-1.webp",
-  "/wqc-winter-poster-2.webp",
-  "/wqc-winter-poster-3.webp",
+  "/design/wqc/wqc-winter-poster-1.webp",
+  "/design/wqc/wqc-winter-poster-2.webp",
+  "/design/wqc/wqc-winter-poster-3.webp",
 ];
 
 // Waterloo Trading Competition 2026
-const wtcTokens = ["/wtc-2026-tokens.webp"];
-const wtcWelcomeScreen = ["/wtc-2026-welcome-screen.webp"];
-const wtcBanner = ["/wtc-2026-banner.webp"];
+const wtcTokens = ["/design/wqc/wtc-2026-tokens.webp"];
+const wtcWelcomeScreen = ["/design/wqc/wtc-2026-welcome-screen.webp"];
+const wtcBanner = ["/design/wqc/wtc-2026-banner.webp"];
 
 // Fall 2025
 const fallWebsite = [
-  "/wqc-website-1.webp",
-  "/wqc-website-2.webp",
-  "/wqc-website-3.webp",
-  "/wqc-website-4.webp",
-  "/wqc-website-5.webp",
-  "/wqc-website-6.webp",
+  "/design/wqc/wqc-website-1.webp",
+  "/design/wqc/wqc-website-2.webp",
+  "/design/wqc/wqc-website-3.webp",
+  "/design/wqc/wqc-website-4.webp",
+  "/design/wqc/wqc-website-5.webp",
+  "/design/wqc/wqc-website-6.webp",
 ];
 const fallPosters = [
-  "/wqc-fall-poster-1.webp",
-  "/wqc-fall-poster-2.webp",
-  "/wqc-fall-poster-3.webp",
-  "/wqc-fall-poster-4.webp",
+  "/design/wqc/wqc-fall-poster-1.webp",
+  "/design/wqc/wqc-fall-poster-2.webp",
+  "/design/wqc/wqc-fall-poster-3.webp",
+  "/design/wqc/wqc-fall-poster-4.webp",
 ];
-const fallStories = ["/wqc-fall-story-1.webp", "/wqc-fall-story-2.webp"];
+const fallStories = ["/design/wqc/wqc-fall-story-1.webp", "/design/wqc/wqc-fall-story-2.webp"];
 const fallInstagram = [
-  "/wqc-fall-ig-1.webp",
-  "/wqc-fall-ig-2.webp",
-  "/wqc-fall-ig-3.webp",
-  "/wqc-fall-ig-4.webp",
-  "/wqc-fall-ig-5.webp",
+  "/design/wqc/wqc-fall-ig-1.webp",
+  "/design/wqc/wqc-fall-ig-2.webp",
+  "/design/wqc/wqc-fall-ig-3.webp",
+  "/design/wqc/wqc-fall-ig-4.webp",
+  "/design/wqc/wqc-fall-ig-5.webp",
 ];
 
 const fall26Instagram = [
-  "/wqc_f26_1.png",
-  "/wqc_f26_2.webp",
-  "/wqc_f26_3.webp",
-  "/wqc_f26_4.png",
-  "/wqc_f26_5.webp", // The Inspection Paradox
-  "/wqc_f26_6.webp", // Auctions Deep Dive
+  "/design/wqc/wqc_f26_1.png",
+  "/design/wqc/wqc_f26_2.webp",
+  "/design/wqc/wqc_f26_3.webp",
+  "/design/wqc/wqc_f26_4.png",
+  "/design/wqc/wqc_f26_5.webp", // The Inspection Paradox
+  "/design/wqc/wqc_f26_6.webp", // Auctions Deep Dive
 ];
 
-const fall26Assets = ["/wqc_f26_assets.webp"];
+const fall26Assets = ["/design/wqc/wqc_f26_assets.webp"];
 
-const fall26Sponsors = ["/wqc_sponsors_old.webp", "/wqc_sponsors_new.png"];
+const fall26Sponsors = ["/design/wqc/wqc_sponsors_old.webp", "/design/wqc/wqc_sponsors_new.png"];
 
 // Fall 2026 merch
-const fall26Stickers = "/wqc_f26_stickers.webp";
-const fall26CardBackDrafts = "/wqc_f26_card_backs.webp";
+const fall26Stickers = "/design/wqc/wqc_f26_stickers.webp";
+const fall26CardBackDrafts = "/design/wqc/wqc_f26_card_backs.webp";
 const fall26Cards = [
-  "/wqc_f26_card_back.webp",
-  "/wqc_f26_card_s1.webp",
-  "/wqc_f26_card_joker_colour.webp",
-  "/wqc_f26_card_sj.webp",
-  "/wqc_f26_card_sq.webp",
-  "/wqc_f26_card_sk.webp",
-  "/wqc_f26_card_hj.webp",
-  "/wqc_f26_card_hq.webp",
-  "/wqc_f26_card_hk.webp",
+  "/design/wqc/wqc_f26_card_back.webp",
+  "/design/wqc/wqc_f26_card_s1.webp",
+  "/design/wqc/wqc_f26_card_joker_colour.webp",
+  "/design/wqc/wqc_f26_card_sj.webp",
+  "/design/wqc/wqc_f26_card_sq.webp",
+  "/design/wqc/wqc_f26_card_sk.webp",
+  "/design/wqc/wqc_f26_card_hj.webp",
+  "/design/wqc/wqc_f26_card_hq.webp",
+  "/design/wqc/wqc_f26_card_hk.webp",
 ];
 const fall26CardAlts = [
   "Final card back: the club logo at the centre of glowing concentric rings",

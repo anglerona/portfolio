@@ -26,7 +26,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Waterloo Quant Club",
     description: "Branding, UI/UX, and social media design for the Waterloo Quant Club, including a full visual rebrand.",
-    imageUrl: "/wqc.png",
+    imageUrl: "/design/wqc/wqc.png",
     imageWidth: 4800,
     imageHeight: 2436,
     slug: "wqc",
@@ -36,7 +36,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Personal Portfolio",
     description: "Designed the layouts and UI components for a personal portfolio website.",
-    imageUrl: "/portfolio.webp",
+    imageUrl: "/design/portfolio/portfolio.webp",
     imageWidth: 1923,
     imageHeight: 1099,
     slug: "portfolio",
@@ -46,7 +46,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "idekCTF",
     description: "Created a collection of SVG assets, merch, and illustrations for a cybersecurity competition group.",
-    imageUrl: "/2025shirt.webp",
+    imageUrl: "/design/idekctf/2025shirt.webp",
     imageWidth: 2043,
     imageHeight: 1685,
     slug: "idekctf",
@@ -56,7 +56,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Chasepixel",
     description: "Created a collection of SVG character assets for a web design startup.",
-    imageUrl: "/chasepixel.webp",
+    imageUrl: "/design/chasepixel/chasepixel.webp",
     imageWidth: 2560,
     imageHeight: 1589,
     slug: "chasepixel",
@@ -66,7 +66,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Animusic Ensembles",
     description: "Illustrated event posters and merch.",
-    imageUrl: "/anicafe-final-poster.webp",
+    imageUrl: "/design/animusic-ensembles/anicafe-final-poster.webp",
     imageWidth: 2560,
     imageHeight: 1810,
     slug: "animusic-ensembles",
@@ -76,7 +76,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Shiny Octo Potato",
     description: "Illustrated assets for a Suika Game clone.",
-    imageUrl: "/shinyocto.webp",
+    imageUrl: "/design/shiny-octo-potato/shinyocto.webp",
     imageWidth: 2560,
     imageHeight: 2560,
     slug: "shiny-octo-potato",
@@ -86,7 +86,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Flappy Penguin",
     description: "Created assets for a Flappy Bird clone.",
-    imageUrl: "/fp.webp",
+    imageUrl: "/design/flappy-penguin/fp.webp",
     imageWidth: 2560,
     imageHeight: 1676,
     slug: "flappy-penguin",
@@ -97,7 +97,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Veria Labs",
     description: "Commissioned to create flower themed assets for landing page and promo materials",
-    imageUrl: "/veria-banner-sunset.webp",
+    imageUrl: "/design/veria-labs/veria-banner-sunset.webp",
     imageWidth: 2560,
     imageHeight: 1440,
     slug: "veria-labs",
@@ -107,7 +107,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "OtterSec",
     description: "Commissioned to create a souvenir pin design",
-    imageUrl: "/ottersec-final-pin.png",
+    imageUrl: "/design/ottersec/ottersec-final-pin.png",
     imageWidth: 2619,
     imageHeight: 2681,
     slug: "ottersec",
@@ -118,7 +118,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "RDG Properties",
     description: "Brand identity refresh for RDG Properties Inc spanning logos, business cards, and real estate signage.",
-    imageUrl: "/rdg-cover.png",
+    imageUrl: "/design/rdg/rdg-cover.png",
     imageWidth: 3000,
     imageHeight: 1715,
     slug: "rdg",
@@ -128,7 +128,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Broadway Store-All",
     description: "Developed a refreshed brand identity for Broadway Store-All with a custom logo system designed for visibility and scalability.",
-    imageUrl: "/bsa.png",
+    imageUrl: "/design/broadway-store-all/bsa.png",
     imageWidth: 3648,
     imageHeight: 2556,
     slug: "broadway-store-all",
@@ -138,7 +138,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Catch My Drift",
     description: "UI assets, character sprites, and screen mockups for a beach-themed dating game, from the logo and buttons to cutscenes and gameplay.",
-    imageUrl: "/catch-my-drift-cover.webp",
+    imageUrl: "/design/catch-my-drift/catch-my-drift-cover.webp",
     imageWidth: 630,
     imageHeight: 500,
     coverAlt: "Catch My Drift cover: the heart-shaped logo next to a pink-haired character on the beach",
@@ -149,7 +149,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Pokémon Art",
     description: "Created Pokémon fan art and turned them into keychains and stickers sold at anime conventions.",
-    imageUrl: "/pokemon-fanart-merch-keychains.webp",
+    imageUrl: "/design/pokemon-fan-art/pokemon-fanart-merch-keychains.webp",
     imageWidth: 1967,
     imageHeight: 2000,
     coverAlt: "Pokémon keychains made from the fan art illustrations",
@@ -160,7 +160,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "Miscellaneous",
     description: "Social media graphics, event posters, and stickers for Crafts4Charity, MathSoc, and the Computer Science Club.",
-    imageUrl: "/misc-c4c-creators-market-f26.webp",
+    imageUrl: "/design/miscellaneous/misc-c4c-creators-market-f26.webp",
     imageWidth: 2000,
     imageHeight: 2500,
     coverAlt: "Creators' Market poster illustrated with coffee cups and a pink instant camera",
@@ -172,7 +172,7 @@ const PROJECTS: DesignProject[] = [
   {
     name: "UW Imprint",
     description: "Editorial illustration and layout design for UW Imprint, the University of Waterloo's student newspaper.",
-    imageUrl: "/misc-imprint-dec2026-front-cover.webp",
+    imageUrl: "/design/uw-imprint/misc-imprint-dec2026-front-cover.webp",
     imageWidth: 1545,
     imageHeight: 2000,
     coverAlt: "Imprint December 2026 cover: a Canada goose among orange autumn leaves on a sunlit hillside",

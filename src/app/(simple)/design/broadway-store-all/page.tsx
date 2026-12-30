@@ -8,19 +8,19 @@ import ImageGallery from "@/components/Gallery";
 import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
 
-const oldLogo = "/bsa-old-logo.webp";
+const oldLogo = "/design/broadway-store-all/bsa-old-logo.webp";
 
-const logoIdeas = "/bsa-logo-ideas.png";
+const logoIdeas = "/design/broadway-store-all/bsa-logo-ideas.png";
 
-const finalBLogo = "/bsa-final-b.png";
-const finalLogoLockup = "/bsa-final-lockup.png";
-const wordmarkOnly = "/bsa-wordmark.png";
+const finalBLogo = "/design/broadway-store-all/bsa-final-b.png";
+const finalLogoLockup = "/design/broadway-store-all/bsa-final-lockup.png";
+const wordmarkOnly = "/design/broadway-store-all/bsa-wordmark.png";
 
-const colorVariants = "/bsa-color-variants.webp";
+const colorVariants = "/design/broadway-store-all/bsa-color-variants.webp";
 
 const signage = [
-  "/bsa-square-sign.png",
-  "/bsa-units-available-sign.webp",
+  "/design/broadway-store-all/bsa-square-sign.png",
+  "/design/broadway-store-all/bsa-units-available-sign.webp",
 ];
 
 export default function BroadwayStoreAll() {

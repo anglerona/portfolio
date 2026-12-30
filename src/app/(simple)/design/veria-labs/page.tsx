@@ -8,19 +8,19 @@ import SoloImage from "@/components/SoloImage";
 import ImageGallery from "@/components/Gallery";
 
 const banners = [
-  "/veria-banner-day.webp",
-  "/veria-banner-night.webp",
-  "/veria-banner-sunset.webp",
+  "/design/veria-labs/veria-banner-day.webp",
+  "/design/veria-labs/veria-banner-night.webp",
+  "/design/veria-labs/veria-banner-sunset.webp",
 ];
 
 const flowers = [
-  "/veria-flower-1.webp",
-  "/veria-flower-2.webp",
-  "/veria-flower-3.webp",
-  "/veria-flower-4.webp",
+  "/design/veria-labs/veria-flower-1.webp",
+  "/design/veria-labs/veria-flower-2.webp",
+  "/design/veria-labs/veria-flower-3.webp",
+  "/design/veria-labs/veria-flower-4.webp",
 ];
 
-const timesSquare = "/veria-times-square.webp";
+const timesSquare = "/design/veria-labs/veria-times-square.webp";
 
 export default function VeriaLabs() {
   return (

@@ -7,39 +7,39 @@ import ImageGallery from "@/components/Gallery";
 import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
 
-const shirt2025 = "/2025shirt.webp";
-const promoArt2025 = "/idek2025.webp";
+const shirt2025 = "/design/idekctf/2025shirt.webp";
+const promoArt2025 = "/design/idekctf/idek2025.webp";
 
 const beachPages2025 = [
-  "/idek_2025_beach_1.webp",
-  "/idek_2025_beach_2.webp",
-  "/idek_2025_beach_3.webp",
-  "/idek_2025_beach_4.webp",
+  "/design/idekctf/idek_2025_beach_1.webp",
+  "/design/idekctf/idek_2025_beach_2.webp",
+  "/design/idekctf/idek_2025_beach_3.webp",
+  "/design/idekctf/idek_2025_beach_4.webp",
 ];
 
 const cafePagesUnused2025 = [
-  "/idek_2025_cafe_1.png",
-  "/idek_2025_cafe_2.png",
-  "/idek_2025_cafe_3.png",
+  "/design/idekctf/idek_2025_cafe_1.png",
+  "/design/idekctf/idek_2025_cafe_2.png",
+  "/design/idekctf/idek_2025_cafe_3.png",
 ];
 
-const bannersDayNight = ["/Day.webp", "/Night.webp"];
+const bannersDayNight = ["/design/idekctf/Day.webp", "/design/idekctf/Night.webp"];
 
-const sponsorChalkboard = "/sponsorship-chalkboard.webp";
-const sponsorCircusUnused = "/sponsorship-circus-unused.webp";
+const sponsorChalkboard = "/design/idekctf/sponsorship-chalkboard.webp";
+const sponsorCircusUnused = "/design/idekctf/sponsorship-circus-unused.webp";
 
-const promoPoster2024 = "/idek2024-poster.webp";
+const promoPoster2024 = "/design/idekctf/idek2024-poster.webp";
 
-const defcon32Banner = "/defcon32-banner.webp";
+const defcon32Banner = "/design/idekctf/defcon32-banner.webp";
 
-const retroAssetsSheet = "/idek-retro-assets.webp";
+const retroAssetsSheet = "/design/idekctf/idek-retro-assets.webp";
 
 const stickers = [
-  { src: "/goose.webp", alt: "Goose sticker" },
-  { src: "/egg.webp", alt: "Egg sticker" },
-  { src: "/octopus.webp", alt: "Octopus sticker" },
-  { src: "/cactus.webp", alt: "Cactus sticker" },
-  { src: "/girl.webp", alt: "Anime girl sticker" },
+  { src: "/design/idekctf/goose.webp", alt: "Goose sticker" },
+  { src: "/design/idekctf/egg.webp", alt: "Egg sticker" },
+  { src: "/design/idekctf/octopus.webp", alt: "Octopus sticker" },
+  { src: "/design/idekctf/cactus.webp", alt: "Cactus sticker" },
+  { src: "/design/idekctf/girl.webp", alt: "Anime girl sticker" },
 ];
 
 export default function IdekCTF() {
@@ -257,11 +257,11 @@ export default function IdekCTF() {
             <div>
               <ImageGallery
                 images={[
-                  "/goose.webp",
-                  "/egg.webp",
-                  "/octopus.webp",
-                  "/cactus.webp",
-                  "/girl.webp",
+                  "/design/idekctf/goose.webp",
+                  "/design/idekctf/egg.webp",
+                  "/design/idekctf/octopus.webp",
+                  "/design/idekctf/cactus.webp",
+                  "/design/idekctf/girl.webp",
                 ]}
               />
             </div>

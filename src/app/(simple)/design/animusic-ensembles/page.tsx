@@ -7,32 +7,33 @@ import ImageGallery from "@/components/Gallery";
 
 import ProjectSection from "@/components/ProjectSection";
 import SoloImage from "@/components/SoloImage";
-import LoopingVideo from "@/components/LoopingVideo";
+import AnimatedImage from "@/components/AnimatedImage";
 
-const aniExpoPoster = "/animusic-aniexpo-photoshoot.webp";
-const aniExpoVideo = "/animusic-aniexpo-performances.mp4";
+const aniExpoPoster = "/design/animusic-ensembles/animusic-aniexpo-photoshoot.webp";
+const aniExpoVideo = "/design/animusic-ensembles/animusic-aniexpo-performances.webp";
+const aniExpoVideoStill = "/design/animusic-ensembles/animusic-aniexpo-performances-still.webp";
 
-const keychain = "/animusic-keychain-violin.webp";
+const keychain = "/design/animusic-ensembles/animusic-keychain-violin.webp";
 
-const stickerGenshin = "/animusic-stickers-genshin.webp";
-const stickerUmaMusume = "/animusic-stickers-uma-musume.webp";
-const stickerSpyFamily = "/animusic-stickers-spy-x-family.webp";
+const stickerGenshin = "/design/animusic-ensembles/animusic-stickers-genshin.webp";
+const stickerUmaMusume = "/design/animusic-ensembles/animusic-stickers-uma-musume.webp";
+const stickerSpyFamily = "/design/animusic-ensembles/animusic-stickers-spy-x-family.webp";
 
 const aniCafeSketches = [
-  "/anicafe-sketch-1.webp",
-  "/anicafe-sketch-2.webp",
-  "/anicafe-sketch-3.webp",
+  "/design/animusic-ensembles/anicafe-sketch-1.webp",
+  "/design/animusic-ensembles/anicafe-sketch-2.webp",
+  "/design/animusic-ensembles/anicafe-sketch-3.webp",
 ];
-const aniCafeFinalSketch = "/anicafe-final-sketch.webp";
-const aniCafeFinalPoster = "/anicafe-final-poster.webp";
+const aniCafeFinalSketch = "/design/animusic-ensembles/anicafe-final-sketch.webp";
+const aniCafeFinalPoster = "/design/animusic-ensembles/anicafe-final-poster.webp";
 
 const concertSketches = [
-  "/concert-sketch-1.webp",
-  "/concert-sketch-2.webp",
-  "/concert-sketch-3.webp",
+  "/design/animusic-ensembles/concert-sketch-1.webp",
+  "/design/animusic-ensembles/concert-sketch-2.webp",
+  "/design/animusic-ensembles/concert-sketch-3.webp",
 ];
-const concertFinalSketch = "/concert-final-sketch.webp";
-const concertFinalPoster = "/concert-final-poster.webp";
+const concertFinalSketch = "/design/animusic-ensembles/concert-final-sketch.webp";
+const concertFinalPoster = "/design/animusic-ensembles/concert-final-poster.webp";
 
 export default function AnimusicEnsembles() {
   return (
@@ -80,12 +81,12 @@ export default function AnimusicEnsembles() {
                 <h3 className="card-title mb-4">
                   Performances Video Post
                 </h3>
-                <LoopingVideo
-                  className="w-full h-auto"
+                <AnimatedImage
                   src={aniExpoVideo}
-                  width={2608}
-                  height={3260}
-                  label="AniExpo performances announcement video post (looping, no audio)"
+                  still={aniExpoVideoStill}
+                  width={1000}
+                  height={1250}
+                  alt="AniExpo Performances animated post: Pikachu spinning on a stage while a girl with cat ears points at it in surprise, and a man in dark blue does a one-handed handstand behind them. Great Hall (SLC 1122), 6:00 to 10:00 PM."
                 />
               </div>
             </div>
