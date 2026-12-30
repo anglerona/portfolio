@@ -1,0 +1,54 @@
+.button {
+  --size: 34px;
+  position: relative;
+  display: flex;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin-left: calc(-1 * var(--size));
+  border: 1px solid #ffffff59;
+  border-radius: 999px;
+  background: rgb(8 24 60 / 0.8);
+  color: #c9f3ff;
+  pointer-events: auto;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+  animation: appear 0.3s ease both;
+}
+.button::before { content: ""; position: absolute; inset: -6px -8px -6px 0; } /* easier to tap */
+.button[aria-pressed="true"], .button:hover { border-color: #fff; background: #fff; color: #1a48cc; }
+.button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (hover: none) {
+  .button[aria-pressed="false"]:hover { border-color: #ffffff59; background: rgb(8 24 60 / 0.8); color: #c9f3ff; }
+}
+@keyframes appear { from { opacity: 0; } }
+
+.note, .bars { width: var(--icon, 16px); height: var(--icon, 16px); }
+
+.bars { display: flex; align-items: flex-end; gap: 11%; transform: skewX(-10deg); }
+.bars i { height: 100%; flex: 1; background: #f26aa9; transform: scaleY(0.35); transform-origin: bottom; animation: bounce 0.5s ease-in-out infinite alternate; }
+.bars i:nth-child(2) { background: currentColor; animation-duration: 0.38s; }
+.bars i:nth-child(3) { background: #5fd0f8; animation-duration: 0.62s; }
+.bars i:nth-child(4) { background: currentColor; animation-duration: 0.45s; }
+@keyframes bounce { to { transform: scaleY(1); } }
+
+@media (max-width: 359px) {
+  .button { --size: 30px; }
+}
+
+@media (min-width: 768px) {
+  .button { --size: 30px; --gap: 5px; margin: 0 calc(-1 * (var(--size) + var(--gap))) 0 var(--gap); }
+  .button::before { inset: -6px -5px; }
+}
+
+@media (min-width: 1200px) {
+  .button { --size: 50px; --gap: 10px; --icon: 21px; }
+  .button::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { animation: none; }
+  .bars i { animation: none; transform: scaleY(0.5); }
+  .bars i:nth-child(even) { transform: none; }
+}

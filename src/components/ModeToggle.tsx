@@ -1,7 +1,9 @@
 "use client";
 
 import type { MouseEvent, Ref } from "react";
+import MusicButton from "@/components/styled/MusicButton";
 import type { Mode } from "@/data/mode";
+import { TRACKS } from "@/data/music";
 import styles from "./mode-toggle.module.css";
 
 type Props = {
@@ -65,6 +67,7 @@ export default function ModeToggle({ mode, look, pinned, waiting, onChoose, onIn
             </a>
           ))}
         </div>
+        {mode === "styled" && look === "styled" && TRACKS.length > 0 && <MusicButton />}
       </div>
     </div>
   );

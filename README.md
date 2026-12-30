@@ -79,6 +79,7 @@ src/
   middleware.ts        Picks the mode before a page is sent
 public/                Resumes, icons, the duck and the link preview picture
   design/<project>/    Pictures and videos for each design case study
+  music/               Songs for the music button, listed in src/data/music.ts
   projects/            Pictures for the Code page
   styled-art/          Artwork for the Styled home screen
 ```
@@ -88,4 +89,4 @@ The chosen mode is saved in a cookie. The middleware reads it and sends the matc
 ## To do
 
 - [ ] Water ripples
-- [ ] Add music
+- [x] Add music
