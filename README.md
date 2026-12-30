@@ -89,4 +89,3 @@ The chosen mode is saved in a cookie. The middleware reads it and sends the matc
 
 - [ ] Water ripples
 - [ ] Add music
-- [ ] Add a sitemap and robots.txt
