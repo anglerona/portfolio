@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/data/site";
 
 // "block" leaves a brief gap while a font arrives, instead of showing Arial first and then changing.
 const inter = Inter({
@@ -19,9 +20,17 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Angerlona", template: "%s · Angerlona" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: "anglerona", template: "%s · anglerona" },
   description:
     "Angelina's portfolio: software engineering student at uWaterloo and freelance designer/illustrator.",
+  // The picture shown when any page's link is shared. Next.js adds each page's own title and description.
+  openGraph: {
+    type: "website",
+    siteName: "anglerona",
+    images: [{ url: "/link-preview.jpg", width: 1200, height: 630, alt: "The Styled home menu, with a blue-haired character hanging upside down" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

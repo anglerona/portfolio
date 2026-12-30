@@ -1,3 +1,4 @@
+export const SITE_URL = "https://anglerona.vercel.app";
 export const EMAIL = "a85wu@uwaterloo.ca";
 
 export const LINKS = {

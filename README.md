@@ -77,7 +77,7 @@ src/
   components/styled/   Styled pages, the character scene and transitions
   data/                Text, projects, jobs and links used by both modes
   middleware.ts        Picks the mode before a page is sent
-public/                Resumes, icons and the duck
+public/                Resumes, icons, the duck and the link preview picture
   design/<project>/    Pictures and videos for each design case study
   projects/            Pictures for the Code page
   styled-art/          Artwork for the Styled home screen
@@ -89,5 +89,4 @@ The chosen mode is saved in a cookie. The middleware reads it and sends the matc
 
 - [ ] Water ripples
 - [ ] Add music
-- [ ] Add link preview images
 - [ ] Add a sitemap and robots.txt
