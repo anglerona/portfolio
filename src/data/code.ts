@@ -14,8 +14,9 @@ export const EXPERIENCE: Experience[] = [
     role: "Software Developer Intern",
     dates: "Jan – Aug 2026",
     highlights: [
-      "Implemented full-stack changes to a production SaaS platform to support multiple clients per record, modifying backend data models and updating web and mobile applications.",
-      "Developed features by building UI components, adding event tracking, fixing bugs, and writing tests across frontend and backend systems.",
+      "Led the launch of a rich text message editor for law firms, supporting 20,000+ messages per weekday.",
+      "Built multi-file sharing for a messaging tool used by law firms, letting them send clients several files at once instead of one by one.",
+      "Removed outdated code across billing, accounting, and reporting tools, making the system easier to maintain with no disruption to customers.",
     ],
     technologies: ["Ruby", "Angular", "React Native", "TypeScript"],
   },
@@ -42,12 +43,11 @@ export const EXPERIENCE: Experience[] = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI"],
   },
   {
-    company: "Applied AI",
-    role: "Junior Full Stack Developer Intern",
+    company: "Applied-AI",
+    role: "Full Stack Developer Intern",
     dates: "Jan – Apr 2024",
     highlights: [
       "Developed a multi-step loan application API in Laravel with MySQL for efficient data storage and retrieval.",
-      "Created UI components with HTML, CSS, and JavaScript to improve form usability and interactivity.",
       "Implemented custom form validations with error messages, enhancing accessibility and accurate user input.",
     ],
     technologies: ["Laravel", "PHP", "MySQL", "JavaScript", "HTML/CSS"],
@@ -58,7 +58,7 @@ export const EXPERIENCE: Experience[] = [
     dates: "Jan – Apr 2023",
     highlights: [
       "Built React and Redux components for import/export, filtering, and validation in a case management dashboard.",
-      "Enhanced internal React components library for greater reusability, customizability, and accessibility.",
+      "Improved internal React components library for better reusability, customizability, and accessibility.",
     ],
     technologies: ["Next.js", "React", "TypeScript", "Java Spring"],
   },
@@ -90,9 +90,9 @@ export const CODE_PROJECTS: CodeProject[] = [
     technologies: ["TypeScript", "React", "Vite", "Node.js", "Hono", "SQLite", "Drizzle"],
   },
   {
-    name: "Tiao Qi",
+    name: "Tiao-Qi",
     description:
-      "Chinese checkers for the browser. Play solo, with a friend on the same computer, or online in real time with a room code.",
+      "Full-stack Chinese Checkers app with real-time online multiplayer, a procedurally generated 121-node board, and server-side multi-jump validation.",
     github: "https://github.com/anglerona/tiao-qi",
     liveSite: "https://tiao-qi.vercel.app/",
     image: { src: "/projects/tiao-qi.webp", alt: "A star-shaped Chinese checkers board with green and purple pieces, with the game controls along the bottom" },
